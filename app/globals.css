@@ -23,13 +23,9 @@
   --radius-card: 10px;
   --radius-pill: 500px;
 
-  /* Fonts - defined via next/font */
-  --font-display: var(--font-forum);
-  --font-hero: var(--font-cormorant);
-  --font-body: var(--font-eb-garamond);
-  --font-caption: var(--font-cormorant-garamond);
-  --font-ui: var(--font-geist);
 }
+
+/* Font families are set via CSS variables from next/font */
 
 * {
   box-sizing: border-box;
@@ -44,7 +40,7 @@ html {
 body {
   background: var(--c-bg);
   color: var(--c-text);
-  font-family: var(--font-body);
+  font-family: var(--font-body), 'EB Garamond', serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -69,32 +65,32 @@ body {
 
 /* Typography utilities */
 .text-display {
-  font-family: var(--font-display);
+  font-family: var(--font-display), 'Forum', serif;
   font-weight: 400;
 }
 
 .text-hero {
-  font-family: var(--font-hero);
+  font-family: var(--font-hero), 'Cormorant', serif;
   font-weight: 400;
 }
 
 .text-body {
-  font-family: var(--font-body);
+  font-family: var(--font-body), 'EB Garamond', serif;
   font-weight: 400;
 }
 
 .text-body-medium {
-  font-family: var(--font-body);
+  font-family: var(--font-body), 'EB Garamond', serif;
   font-weight: 500;
 }
 
 .text-caption {
-  font-family: var(--font-caption);
+  font-family: var(--font-caption), 'Cormorant Garamond', serif;
   font-weight: 500;
 }
 
 .text-ui {
-  font-family: var(--font-ui);
+  font-family: var(--font-ui), 'Geist', sans-serif;
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -130,20 +126,15 @@ body {
   opacity: 0;
 }
 
-/* Hidden initially for reveal on scroll */
+/* Hidden initially for reveal on scroll - but visible by default for progressive enhancement */
 .reveal {
-  opacity: 0;
+  opacity: 1;
   transition: opacity 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s,
     transform 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 .reveal-up {
-  transform: translateY(12px);
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {

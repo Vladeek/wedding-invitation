@@ -50,11 +50,6 @@ export default function OurStory() {
               <p className="text-body text-[26px] md:text-[28px] lg:text-[32px] leading-[1.2] text-left">
                 {paragraph}
               </p>
-              {weddingConfig.story.paragraphsPlaceholder && index === 0 && (
-                <p className="mt-4 text-xs opacity-50 text-center">
-                  [DRAFT PLACEHOLDER — требует редактирования]
-                </p>
-              )}
             </div>
           ))}
         </div>

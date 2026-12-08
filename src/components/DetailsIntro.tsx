@@ -50,9 +50,6 @@ export default function DetailsIntro() {
         >
           <p className="text-body max-w-[564px] text-[22px] md:text-[28px] lg:text-[32px] leading-[1.2]">
             {weddingConfig.detailsIntro.text}
-            {weddingConfig.detailsIntro.textPlaceholder && (
-              <span className="block mt-4 text-xs opacity-70">[DRAFT PLACEHOLDER]</span>
-            )}
           </p>
           <button
             onClick={scrollToRsvp}
