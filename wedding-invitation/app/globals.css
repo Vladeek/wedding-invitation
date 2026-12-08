@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Colors from design spec */
+  --c-bg: #ffffff;
+  --c-text: #000000;
+  --c-on-photo: #ffffff;
+  --c-nav: rgba(68, 66, 62, 0.8);
+  --c-nav-mobile: #eeeeeb;
+  --c-olive: #7d7662;
+  --c-olive-hover: #49463e;
+  --c-beige: #e1dbcb;
+  --c-card: rgba(238, 238, 235, 0.7);
+  --c-overlay-10: rgba(0, 0, 0, 0.1);
+  --c-overlay-20: rgba(0, 0, 0, 0.2);
+  --c-overlay-30: rgba(0, 0, 0, 0.3);
+  --c-overlay-40: rgba(0, 0, 0, 0.4);
+
+  /* Layout */
+  --content-width: 1024px;
+  --radius-card: 10px;
+  --radius-pill: 500px;
+
+  /* Fonts - defined via next/font */
+  --font-display: var(--font-forum);
+  --font-hero: var(--font-cormorant);
+  --font-body: var(--font-eb-garamond);
+  --font-caption: var(--font-cormorant-garamond);
+  --font-ui: var(--font-geist);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--c-olive);
+  outline-offset: 2px;
+}
+
+/* Typography utilities */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.text-hero {
+  font-family: var(--font-hero);
+  font-weight: 400;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.text-body-medium {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.text-caption {
+  font-family: var(--font-caption);
+  font-weight: 500;
+}
+
+.text-ui {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Fade-in reveal animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: fadeIn 1s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
+}
+
+.animate-reveal-up {
+  animation: fadeInUp 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s forwards;
+  opacity: 0;
+}
+
+/* Hidden initially for reveal on scroll */
+.reveal {
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s,
+    transform 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-up {
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transition: none;
+    transform: none;
+  }
+}
