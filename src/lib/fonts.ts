@@ -71,7 +71,7 @@ export const cormorantGaramond = Cormorant_Garamond({
  */
 export const geist = Geist({
   weight: ['400', '500'],
-  subsets: ['latin'],
+  subsets: ['latin', 'cyrillic'],
   display: 'swap',
   variable: '--font-ui',
 });
