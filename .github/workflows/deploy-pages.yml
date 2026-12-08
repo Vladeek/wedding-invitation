@@ -36,20 +36,17 @@ jobs:
         with:
           node-version: '18'
           cache: 'npm'
-          cache-dependency-path: './wedding-invitation/package-lock.json'
       
       - name: Install dependencies
-        working-directory: ./wedding-invitation
         run: npm ci
       
       - name: Build Next.js site
-        working-directory: ./wedding-invitation
         run: npm run build
       
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./wedding-invitation/out
+          path: ./out
 
   deploy:
     environment:

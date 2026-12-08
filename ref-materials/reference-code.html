@@ -1,0 +1,178 @@
+<!doctype html>
+<!--
+  Reference skeleton reconstructed from the published "Charming Natural Wedding" Figma Site
+  (https://floral-manga-rapid.figma.site/). get_design_context could not run on the Figma file
+  (no edit access), so this is NOT Figma's own code export. It encodes the tokens, section order
+  and sizes from the site's node data. Adapt it to Next.js. Replace the placeholder copy and photos.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding invitation: reference skeleton</title>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Marcellus&family=EB+Garamond:wght@400;500&family=Cormorant+Garamond:wght@500&family=Geist&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c-bg:#FFFFFF; --c-text:#000000; --c-on-photo:#FFFFFF;
+  --c-nav:rgba(68,66,62,.8);          /* #44423E @80% */
+  --c-nav-mobile:#EEEEEB;
+  --c-olive:#7D7662; --c-olive-hover:#49463E;
+  --c-beige:#E1DBCB;
+  --c-card:rgba(238,238,235,.7);      /* #EEEEEB @70% */
+  --r-card:10px; --r-pill:500px;
+  --content:1024px;
+  --f-display:"Aboreto",serif; --f-hero-title:"Marcellus",serif;
+  --f-body:"EB Garamond",serif; --f-caption:"Cormorant Garamond",serif; --f-ui:"Geist",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font-family:var(--f-body)}
+
+/* ---------- Nav (fixed overlay) ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:73px;padding:24px 48px;display:flex;justify-content:space-between;align-items:center;
+     background:var(--c-nav);color:#fff;z-index:10}
+.nav__brand{display:flex;align-items:center;gap:30px}
+.nav__brand img{width:40px;height:34px}.nav__brand .logo-m{display:none;width:31px;height:26px}
+.nav__date{font-family:var(--f-caption);font-weight:500;font-size:14px;letter-spacing:.1em}
+.nav__links{display:flex;gap:63px;font-family:var(--f-ui);font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.nav__links a{color:#fff;text-decoration:none}
+.nav__menu{display:none;font-family:var(--f-ui);font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- Home: title band ---------- */
+.home-title{height:337px;padding:120px 48px 48px;display:flex;align-items:center;justify-content:center}
+.home-title h1{margin:0;white-space:nowrap;font-family:var(--f-display);font-weight:400;font-size:144px;letter-spacing:-.03em;line-height:1.17;text-align:center}
+
+/* ---------- Home: hero image ---------- */
+.hero{position:relative;height:660px;display:flex;align-items:center;justify-content:center;background:url(assets/home-hero-wildflowers.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.10)}
+.hero__text{position:relative;z-index:1;width:500px;color:#fff;text-align:center;font-size:32px;line-height:1.2;
+            animation:fade 2s cubic-bezier(.2,.6,.35,1) .5s both}
+
+/* ---------- Home: link cards 2x2 ---------- */
+.links{padding:48px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.card{position:relative;width:500px;height:600px;border-radius:var(--r-card);overflow:hidden;display:flex;align-items:center;justify-content:center;
+      background:center/cover no-repeat;transition:opacity .3s cubic-bezier(.215,.61,.355,1)}
+.card::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--ov,.1))}
+.card:hover{opacity:.8}
+.card span{position:relative;z-index:1;color:#fff;font-size:32px;text-transform:uppercase;line-height:1.2}
+
+/* ---------- Registry band ---------- */
+.registry{height:747px;display:flex;align-items:center;justify-content:center;background:url(assets/registry-bg-tulips-in-vase.jpg) center/cover}
+.registry__content{width:684px;display:flex;flex-direction:column;align-items:center;gap:30px;color:#fff;text-align:center}
+.registry h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:32px;letter-spacing:-.03em;line-height:1.1}
+.registry p{margin:0;font-size:28px;letter-spacing:-.01em;line-height:1.2}
+
+/* ---------- Buttons (pills) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;width:511px;height:68px;padding:25px;border-radius:var(--r-pill);
+     font-family:var(--f-ui);font-size:16px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .3s}
+.btn--olive{background:var(--c-olive);color:#EEEEEB}
+.btn--olive:hover{background:var(--c-olive-hover)}
+.btn--beige{background:var(--c-beige);color:#000}
+.btn--beige:hover{background:#fff}
+
+/* ---------- Footer ---------- */
+.footer{height:303px;background:var(--c-beige);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center}
+.footer img{width:62px}
+.footer p{margin:0;font-family:var(--f-display);font-size:32px;letter-spacing:-.03em;line-height:1.1;text-transform:uppercase}
+
+/* ---------- Our Story ---------- */
+.story-header{padding:186px 0 48px;display:flex;justify-content:center}
+.polaroid{filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.polaroid--hero{width:506px;transform:rotate(2.7deg);border-radius:8px}
+.story-main{padding:0 133px 96px;display:flex;flex-direction:column;align-items:center}
+.story-title{font-family:var(--f-display);font-weight:400;font-size:32px;letter-spacing:-.03em;line-height:1.1;text-align:center}
+.story-text{width:806px;padding:48px 0;font-size:32px;line-height:1.2;text-align:left}
+.polaroids{position:relative;height:885px;width:1014px}
+.polaroids .p1{position:absolute;left:206px;top:48px;width:366px;transform:rotate(-2.5deg)}
+.polaroids .p2{position:absolute;left:389px;top:341px;width:420px;transform:rotate(5.4deg)}
+
+/* ---------- Details ---------- */
+.details-hero{position:relative;height:720px;display:flex;align-items:center;justify-content:center;background:url(assets/details-hero-cottage-garden-layer2.jpg) center/cover}
+.details-hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.40)}
+.details-hero h1{position:relative;z-index:1;margin:0;color:#fff;font-family:var(--f-hero-title);font-weight:400;font-size:50px;line-height:1.2}
+.intro{padding:96px 130px 48px;display:flex;justify-content:center}
+.intro__card{width:1020px;height:696px;border-radius:var(--r-card);background:var(--c-olive);color:#fff;display:flex;flex-direction:column;
+             align-items:center;justify-content:center;gap:96px;text-align:center}
+.intro__card p{width:564px;margin:0;font-size:32px;line-height:1.2}
+.divider{padding:0 130px}
+.divider__img{height:555px;border-radius:var(--r-card);background:url(assets/home-card-rsvp-and-details-image-divider-stone-roof.jpg) center/cover}
+.info{padding:24px 130px 48px;display:flex;justify-content:center;gap:24px}
+.info__card{width:498px;height:600px;border-radius:var(--r-card);background:var(--c-card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;text-align:center}
+.info__item{display:flex;flex-direction:column;gap:10px}
+.info__label{font-weight:500;font-size:24px;letter-spacing:-.01em}
+.info__value{font-size:28px;letter-spacing:-.01em;line-height:1.2}
+.travel-header{position:relative;height:747px;display:flex;align-items:center;justify-content:center;background:url(assets/details-travel-header-green-hills.jpg) center/cover}
+.travel-header::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.30)}
+.travel-header h2{position:relative;z-index:1;margin:0;color:#fff;font-weight:400;font-size:32px;text-transform:uppercase}
+.travel{padding:96px 129px;display:flex;flex-direction:column;align-items:center;gap:96px}
+.travel__card{width:1022px;height:554px;display:flex}
+.travel__text{flex:1;background:var(--c-card);display:flex;align-items:center;justify-content:center;padding:0 64px;text-align:center;font-size:28px;letter-spacing:-.01em;line-height:1.2}
+.travel__img{flex:1;background:center/cover}
+.travel__card--1 .travel__text{border-radius:10px 0 0 10px} .travel__card--1 .travel__img{border-radius:0 10px 10px 0}
+.travel__card--2 .travel__img{border-radius:10px 0 0 10px} .travel__card--2 .travel__text{border-radius:0 10px 10px 0}
+
+/* ---------- Appear on scroll ---------- */
+.reveal{opacity:0;transition:opacity 1s cubic-bezier(.215,.61,.355,1) .25s, transform 1s cubic-bezier(.215,.61,.355,1) .25s}
+.reveal.is-visible{opacity:1;transform:none}
+.card.reveal{transform:translateY(12px)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.reveal,.hero__text{opacity:1;animation:none;transition:none;transform:none}}
+
+/* ---------- Tablet 800–1279 ---------- */
+@media (max-width:1279px){
+  .home-title{height:278px}.home-title h1{font-size:94px}
+  .card{width:300px;height:400px}
+  .story-text{width:592px}
+  .info{flex-direction:column;align-items:center;padding-left:48px;padding-right:48px}
+  .info__card{width:704px;height:auto;padding:68px 0}
+}
+/* ---------- Mobile <800 ---------- */
+@media (max-width:799px){
+  .nav{height:57px;padding:16px 24px;background:var(--c-nav-mobile);color:#000}
+  .nav__links{display:none}.nav__menu{display:block}
+  .nav__brand .logo-d{display:none}.nav__brand .logo-m{display:block}
+  .home-title{height:217px}.home-title h1{font-size:42px}
+  .hero{height:480px;padding:0 20px}.hero__text{width:335px;font-size:26px}
+  .links{flex-direction:column;align-items:center}.card{width:320px;height:320px}
+  .registry{height:544px}.registry__content{width:319px}
+  .registry h2{font-size:24px}.registry p{font-size:22px}
+  .btn{width:319px}
+  .details-hero{height:480px}.details-hero h1{font-size:40px}
+  .intro,.divider,.info{padding-left:28px;padding-right:28px}
+  .info__card{width:319px}
+  .travel{padding:28px;gap:28px}
+  .travel__card{width:319px;height:auto;flex-direction:column}
+  .travel__img,.travel__text{height:554px}
+  .story-text{width:319px;font-size:26px}
+}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav__brand"><img class="logo-d" src="assets/logo-jj-nav-desktop-white.svg" alt="logo"><img class="logo-m" src="assets/logo-jj-nav-mobile-black.svg" alt="logo"><span class="nav__date">June 23rd, 2025</span></div>
+    <div class="nav__links"><a href="#">Home</a><a href="#">Our Story</a><a href="#">Details</a><a href="#">RSVP</a></div>
+    <div class="nav__menu">Menu</div>
+  </nav>
+
+  <!-- HOME -->
+  <header class="home-title"><h1>Jenny &amp; Jason</h1></header>
+  <section class="hero"><p class="hero__text">With love and gratitude, we invite you to share in the joy of our wedding day.<br><br>Saturday, September 20, 2025<br>The Golden Elm Manor,<br>St. Augustine, New York</p></section>
+  <section class="links">
+    <a class="card reveal" style="background-image:url(assets/home-card-our-story-hands.jpg);--ov:.1"><span>Our Story</span></a>
+    <a class="card reveal" style="background-image:url(assets/home-card-the-details-pear-plate.jpg);--ov:.2"><span>The Details</span></a>
+    <a class="card reveal" style="background-image:url(assets/home-card-rsvp-and-details-image-divider-stone-roof.jpg);--ov:.3"><span>RSVP</span></a>
+    <a class="card reveal" style="background-image:url(assets/home-card-registry-flower-on-linen.jpg);--ov:.2"><span>Registry</span></a>
+  </section>
+  <section class="registry"><div class="registry__content reveal">
+    <h2>REGISTRY</h2>
+    <p>Your presence is the most cherished gift. Should you wish to contribute, we've created a honeymoon registry to help us embark on a memorable adventure to the Amalfi Coast.</p>
+    <a class="btn btn--olive" href="#">Go to registry</a>
+  </div></section>
+  <footer class="footer"><img src="assets/logo-jj-footer-desktop-black.svg" alt="logo"><p>Saturday,<br>September 20, 2025</p></footer>
+
+  <!-- OUR STORY and DETAILS pages follow the same nav/footer; see spec.md sections 1 and 8 for layout. -->
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-visible',e.isIntersecting)));
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
