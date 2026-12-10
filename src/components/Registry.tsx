@@ -52,7 +52,7 @@ export default function Registry() {
           {weddingConfig.registry.description}
         </p>
         <a
-          href={weddingConfig.registry.buttonUrl}
+          href={weddingConfig.registry.buttonUrl || '#'}
           className="inline-flex items-center justify-center w-full md:w-[511px] h-[68px] px-6 bg-[var(--c-olive)] text-[var(--c-nav-mobile)] rounded-full text-ui text-base transition-colors hover:bg-[var(--c-olive-hover)]"
         >
           {weddingConfig.registry.buttonText}

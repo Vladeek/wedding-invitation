@@ -52,7 +52,7 @@ export const weddingConfig = {
     country: "Беларусь",
     address: null, // Уточняется
     addressPlaceholder: true,
-    coordinates: null, // Уточняются
+    coordinates: null as { lat: number; lng: number } | null, // Уточняются
     coordinatesPlaceholder: true,
   },
 
