@@ -8,13 +8,13 @@ export default function Programme() {
   return (
     <section className="pt-[126px] pb-20 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(60px,14vw,145px)] leading-[1.05] tracking-tight mb-[12.5px] text-center">
+        <h2 className="font-display text-[clamp(36px,9.5vw,145px)] leading-[1.05] tracking-tight mb-[12.5px] text-center">
           <span className="block">{line1}</span>
           <span className="block">{line2}</span>
         </h2>
 
         <div className="flex flex-col lg:flex-row lg:gap-12 items-start">
-          <div className="relative pl-[6.25%] lg:flex-1">
+          <div className="relative max-md:pl-0 pl-[6.25%] lg:flex-1 w-full min-w-0">
             <div className="space-y-9">
               {items.map((item, index) => (
                 <div key={index} className="relative">
@@ -27,24 +27,28 @@ export default function Programme() {
                   <div className="text-center max-w-[696px] mx-auto">
                     {index === 4 ? (
                       <>
-                        <p className="font-body-bold text-[18px] md:text-[18px] leading-[1.35]">
+                        <p className="font-body-bold text-[18px] leading-[1.35]">
                           {item.time}
                         </p>
-                        <p className="font-body-bold text-[18px] md:text-[18px] leading-[1.35]">
+                        <p className="font-body-bold text-[18px] leading-[1.35]">
                           {item.titleFr}
                         </p>
                       </>
                     ) : (
-                      <p className="font-body-bold text-[18px] md:text-[18px] leading-[1.35]">
+                      <p className="font-body-bold text-[18px] leading-[1.35]">
                         {item.time} | {item.titleFr}
                       </p>
                     )}
-                    <p className="font-body-italic text-[19px] md:text-[19px] leading-[1.35] mt-1">
+                    <p className="font-body-italic text-[19px] leading-[1.35] mt-1">
                       {item.descriptionRu.split('\n').map((line, i) => (
                         <span key={i}>
                           {line}
-                          {i < item.descriptionRu.split('\n').length - 1 && <br className="hidden md:inline" />}
-                          {i < item.descriptionRu.split('\n').length - 1 && <span className="md:hidden"> </span>}
+                          {i < item.descriptionRu.split('\n').length - 1 && (
+                            <>
+                              <br className="hidden md:inline" />
+                              <span className="md:hidden"> </span>
+                            </>
+                          )}
                         </span>
                       ))}
                     </p>
@@ -52,27 +56,15 @@ export default function Programme() {
                 </div>
               ))}
             </div>
-            
-            <div className="lg:hidden mt-8 w-full">
-              <div className="relative w-full aspect-[416/626]">
-                <Image
-                  src="/images/programme-photo.png"
-                  alt="Table setting"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 416px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
           </div>
 
-          <div className="hidden lg:block lg:flex-shrink-0">
-            <div className="relative w-[416px] h-[626px]">
+          <div className="mt-8 lg:mt-0 w-full min-w-0 lg:w-auto lg:flex-shrink-0">
+            <div className="relative w-full aspect-[416/626] lg:w-[416px] lg:h-[626px] lg:aspect-auto">
               <Image
                 src="/images/programme-photo.png"
                 alt="Table setting"
                 fill
-                sizes="416px"
+                sizes="(max-width: 1024px) 100vw, 416px"
                 className="object-cover"
               />
             </div>

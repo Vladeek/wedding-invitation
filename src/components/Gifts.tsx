@@ -1,6 +1,46 @@
 import { weddingConfig } from '@/content/wedding';
 import Image from 'next/image';
 
+function ParagraphBlock({ lines }: { lines: string[] }) {
+  const paragraphs: string[][] = [];
+  let current: string[] = [];
+
+  for (const line of lines) {
+    if (line === '') {
+      if (current.length) {
+        paragraphs.push(current);
+        current = [];
+      }
+    } else {
+      current.push(line);
+    }
+  }
+  if (current.length) paragraphs.push(current);
+
+  return (
+    <div>
+      {paragraphs.map((para, pIndex) => (
+        <p
+          key={pIndex}
+          className={`font-body text-[18px] leading-[1.35] ${pIndex < paragraphs.length - 1 ? 'mb-6' : ''}`}
+        >
+          {para.map((line, i) => (
+            <span key={i}>
+              {line}
+              {i < para.length - 1 && (
+                <>
+                  <br className="hidden md:inline" />
+                  <span className="md:hidden"> </span>
+                </>
+              )}
+            </span>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export default function Gifts() {
   const { title, text } = weddingConfig.gifts;
 
@@ -12,34 +52,10 @@ export default function Gifts() {
             <h2 className="font-body text-[clamp(24px,3vw,29px)] mb-6 md:mb-8">
               {title}
             </h2>
-            <div>
-              {text.map((line, index) => {
-                if (line === '') {
-                  return <div key={index} className="h-6" />;
-                }
-                const words = line.split(' ');
-                return (
-                  <p key={index} className="font-body text-[18px] md:text-[18px] leading-[1.35]">
-                    {words.map((word, i) => (
-                      <span key={i}>
-                        {word}
-                        {i < words.length - 1 && (
-                          i === words.length - 2 ? ' ' : (
-                            <>
-                              <br className="hidden md:inline" />
-                              <span className="md:hidden"> </span>
-                            </>
-                          )
-                        )}
-                      </span>
-                    ))}
-                  </p>
-                );
-              })}
-            </div>
+            <ParagraphBlock lines={text} />
           </div>
 
-          <div className="lg:flex-shrink-0 w-full lg:w-[488px]">
+          <div className="lg:flex-shrink-0 w-full max-w-full lg:w-[488px]">
             <div className="relative w-full aspect-[488/650] lg:w-[488px] lg:h-[650px]">
               <Image
                 src="/images/lilies.png"

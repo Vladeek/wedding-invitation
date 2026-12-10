@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="h-16 md:hidden"></div>
       <div className="max-w-[1280px] mx-auto">
         <div className="relative pb-16 md:pb-40">
-          <h1 className="font-display text-[64px] md:text-[150px] leading-none tracking-tight text-center md:text-right">
+          <h1 className="font-display text-[clamp(40px,12vw,150px)] md:text-[150px] leading-none tracking-tight text-center md:text-right">
             <span className="block text-[color:var(--c-olive)] md:pr-[12.5%]">VLADISLAV</span>
             <span className="block text-[color:var(--c-olive)] md:pr-[12.5%] md:mt-[19px]">&amp;&nbsp;DARIA</span>
           </h1>
