@@ -44,7 +44,7 @@ async function analyzeBands() {
   });
   const page = await browser.newPage();
   
-  await page.setViewport({ width: 1280, height: 5500 });
+  await page.setViewport({ width: 1280, height: 1200 });
   
   await page.goto('http://localhost:8765/', { waitUntil: 'networkidle0' });
   
