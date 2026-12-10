@@ -13,8 +13,8 @@ export default function Programme() {
           <span className="block md:ml-[10%]">{line2}</span>
         </h2>
 
-        <div className="grid lg:grid-cols-[1fr,416px] gap-8 lg:gap-12 items-start">
-          <div className="relative md:pl-[9%]">
+        <div className="flex flex-col lg:flex-row lg:gap-12 items-start">
+          <div className="relative md:pl-[9%] lg:flex-1">
             <div className="space-y-5 md:space-y-7">
               {items.map((item, index) => (
                 <div key={index} className="relative">
@@ -39,8 +39,8 @@ export default function Programme() {
             </div>
           </div>
 
-          <div className="hidden lg:block">
-            <div className="relative aspect-[416/626] w-[416px]">
+          <div className="hidden lg:block lg:flex-shrink-0">
+            <div className="relative w-[416px] h-[626px]">
               <Image
                 src="/images/programme-photo.png"
                 alt="Table setting"

@@ -7,8 +7,8 @@ export default function Gifts() {
   return (
     <section className="py-10 md:py-16 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <div className="grid lg:grid-cols-[1fr,488px] gap-8 lg:gap-12 items-center">
-          <div className="text-center max-w-[650px] mx-auto lg:ml-[5%]">
+        <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-start">
+          <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1">
             <h2 className="font-body text-[clamp(24px,3vw,29px)] mb-4 md:mb-6">
               {title}
             </h2>
@@ -21,13 +21,13 @@ export default function Gifts() {
             </div>
           </div>
 
-          <div className="flex justify-center lg:justify-end mt-8 lg:mt-0">
-            <div className="relative w-full max-w-[488px] aspect-[488/650]">
+          <div className="hidden lg:flex lg:flex-shrink-0 justify-end">
+            <div className="relative w-[488px] h-[650px]">
               <Image
                 src="/images/lilies.png"
                 alt="White lilies"
                 fill
-                sizes="(max-width: 1024px) 100vw, 488px"
+                sizes="488px"
                 className="object-cover"
               />
             </div>
