@@ -13,14 +13,17 @@ export default function DetailsHero() {
           backgroundImage: 'url(/placeholder-photos/details-hero-cottage-garden-layer2.jpg)',
         }}
       />
-      
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/40" />
 
-      {/* Title */}
-      <h2 className="relative z-10 text-hero text-white text-[40px] md:text-[50px] leading-[1.2]">
+      {/* Black overlay 40% */}
+      <div
+        className="absolute inset-0"
+        style={{ backgroundColor: 'rgba(0, 0, 0, 0.40)' }}
+      />
+
+      {/* Title - centered white text, larger size */}
+      <h1 className="relative z-10 text-white text-hero text-[40px] md:text-[50px] font-normal leading-[1.2] text-center px-6">
         Детали дня
-      </h2>
+      </h1>
     </section>
   );
 }

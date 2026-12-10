@@ -34,13 +34,13 @@ export default function Countdown() {
       return { days: 0, hours: 0, minutes: 0, seconds: 0 };
     };
 
-    // Initial calculation
-    setTimeLeft(calculateTimeLeft());
-
     // Update every second
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
+
+    // Initial update
+    setTimeLeft(calculateTimeLeft());
 
     return () => clearInterval(timer);
   }, []);
@@ -54,6 +54,7 @@ export default function Countdown() {
 
   return (
     <section className="py-12 px-6">
+      {/* Centered container */}
       <div className="max-w-[1020px] mx-auto">
         <h2 className="text-display text-center text-[28px] md:text-[32px] mb-8 md:mb-12 tracking-[-0.03em]">
           До свадьбы осталось
@@ -74,10 +75,6 @@ export default function Countdown() {
             </div>
           ))}
         </div>
-
-        <p className="text-body text-center text-[18px] md:text-[20px] mt-8 md:mt-12 text-gray-500">
-          Подтвердите, пожалуйста, ваше присутствие до {'{DATA PLACEHOLDER}'}
-        </p>
       </div>
     </section>
   );
