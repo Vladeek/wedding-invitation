@@ -6,7 +6,7 @@ export default function Greeting() {
   return (
     <section className="pt-[102px] pb-0 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <div className="max-w-[650px] mx-auto text-center">
+        <div className="max-w-[680px] mx-auto text-center">
           <p className="text-[18px] md:text-[28px] leading-[1.35] md:leading-[37px] font-body mb-6 md:mb-[31px]">
             {lines[0]}
           </p>
