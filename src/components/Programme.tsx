@@ -6,16 +6,16 @@ export default function Programme() {
   const [line1, line2] = title.split('\n');
 
   return (
-    <section className="py-24 px-8">
+    <section className="py-16 md:py-24 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(80px,10vw,150px)] leading-[1.05] tracking-tight mb-24 text-left pl-[9%]">
+        <h2 className="font-display text-[clamp(50px,10vw,150px)] leading-[1.05] tracking-tight mb-12 md:mb-24 text-left md:pl-[9%]">
           <span className="block">{line1}</span>
-          <span className="block ml-[10%]">{line2}</span>
+          <span className="block md:ml-[10%]">{line2}</span>
         </h2>
 
-        <div className="grid lg:grid-cols-[1fr,416px] gap-16 items-start">
-          <div className="relative pl-[9%]">
-            <div className="space-y-10">
+        <div className="grid lg:grid-cols-[1fr,416px] gap-8 lg:gap-12 items-start">
+          <div className="relative md:pl-[9%]">
+            <div className="space-y-8 md:space-y-10">
               {items.map((item, index) => (
                 <div key={index} className="relative">
                   {(index === 0 || index === 1 || index === 4) && (
@@ -39,13 +39,13 @@ export default function Programme() {
             </div>
           </div>
 
-          <div className="lg:sticky lg:top-8">
-            <div className="relative aspect-[416/626] w-full max-w-[416px] mx-auto lg:ml-auto lg:mr-0">
+          <div className="hidden lg:block">
+            <div className="relative aspect-[416/626] w-[416px]">
               <Image
                 src="/images/programme-photo.png"
                 alt="Table setting"
                 fill
-                sizes="(max-width: 1024px) 100vw, 416px"
+                sizes="416px"
                 className="object-cover"
               />
             </div>

@@ -5,15 +5,15 @@ export default function Details() {
   const { title, venue, dressCode } = weddingConfig.details;
 
   return (
-    <section className="py-24 px-8">
+    <section className="py-16 md:py-24 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(80px,10vw,150px)] leading-[1.05] tracking-tight text-right pr-[2%] mb-24">
+        <h2 className="font-display text-[clamp(50px,10vw,150px)] leading-[1.05] tracking-tight text-left md:text-right md:pr-[2%] mb-12 md:mb-20">
           {title}
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-16 mb-32 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20 md:mb-32 items-center">
           <div className="text-center max-w-[550px] mx-auto">
-            <h3 className="font-body-bold italic text-[clamp(18px,2vw,27px)] mb-8">
+            <h3 className="font-body-bold italic text-[clamp(18px,2vw,27px)] mb-6 md:mb-8">
               {venue.title}
             </h3>
             <div className="space-y-1">
@@ -38,7 +38,7 @@ export default function Details() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
           <div className="flex justify-center md:justify-start md:pl-[9%]">
             <div className="relative w-full max-w-[319px] aspect-[319/566]">
               <Image
@@ -52,7 +52,7 @@ export default function Details() {
           </div>
 
           <div className="text-center max-w-[600px] mx-auto md:mr-0">
-            <div className="mb-6">
+            <div className="mb-4 md:mb-6">
               <p className="font-body-bold text-[clamp(18px,2vw,27px)] leading-[1.5]">
                 {dressCode.title}
               </p>
