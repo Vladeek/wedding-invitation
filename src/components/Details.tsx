@@ -7,7 +7,7 @@ export default function Details() {
   return (
     <section className="pt-8 pb-16 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[155px] leading-none tracking-tight text-right pr-[1.25%] mb-16">
+        <h2 className="font-display text-[clamp(48px,12vw,155px)] leading-none tracking-tight text-center md:text-right md:pr-[1.25%] mb-8 md:mb-16">
           {title}
         </h2>
 

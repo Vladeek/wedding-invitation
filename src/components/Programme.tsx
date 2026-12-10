@@ -8,9 +8,9 @@ export default function Programme() {
   return (
     <section className="pt-[78.5px] pb-12 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[150px] leading-[1] tracking-tight mb-[12.5px] text-center">
+        <h2 className="font-display text-[clamp(48px,12vw,150px)] leading-[1] tracking-tight mb-[12.5px] text-center">
           <span className="block">{line1}</span>
-          <span className="block mt-[36px]">{line2}</span>
+          <span className="block mt-[0.24em] md:mt-[36px]">{line2}</span>
         </h2>
 
         <div className="flex flex-col lg:flex-row lg:gap-12 items-start">
