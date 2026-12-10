@@ -2,28 +2,16 @@
 
 @layer base {
   :root {
-    /* Colors from design spec */
-    --c-bg: #ffffff;
-    --c-text: #000000;
-    --c-on-photo: #ffffff;
-    --c-nav: rgba(68, 66, 62, 0.8);
-    --c-nav-mobile: #eeeeeb;
+    /* Colors from the mockup */
+    --c-white: #ffffff;
+    --c-black: #000000;
+    --c-dark-grey: #49463e;
     --c-olive: #7d7662;
-    --c-olive-hover: #49463e;
+    --c-light-grey: #eeeeeb;
     --c-beige: #e1dbcb;
-    --c-card: rgba(238, 238, 235, 0.7);
-    --c-overlay-10: rgba(0, 0, 0, 0.1);
-    --c-overlay-20: rgba(0, 0, 0, 0.2);
-    --c-overlay-30: rgba(0, 0, 0, 0.3);
-    --c-overlay-40: rgba(0, 0, 0, 0.4);
-
-    /* Layout */
-    --content-width: 1024px;
-    --radius-card: 10px;
-    --radius-pill: 500px;
+    --c-quote: #aaaaaa;
+    --c-footer-text: #938c79;
   }
-
-  /* Font families are set via CSS variables from next/font */
 
   * {
     box-sizing: border-box;
@@ -34,114 +22,33 @@
   }
 
   body {
-    background: var(--c-bg);
-    color: var(--c-text);
+    background: var(--c-white);
+    color: var(--c-black);
     font-family: var(--font-body), 'EB Garamond', serif;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
 
-@layer base {
-  /* Respect prefers-reduced-motion */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-
-  /* Focus visible for accessibility */
-  *:focus-visible {
-    outline: 2px solid var(--c-olive);
-    outline-offset: 2px;
-  }
-}
-
 @layer components {
-  /* Typography utilities */
-  .text-display {
+  .font-display {
     font-family: var(--font-display), 'Forum', serif;
     font-weight: 400;
   }
 
-  .text-hero {
-    font-family: var(--font-hero), 'Cormorant', serif;
-    font-weight: 400;
-  }
-
-  .text-body {
+  .font-body {
     font-family: var(--font-body), 'EB Garamond', serif;
     font-weight: 400;
   }
 
-  .text-body-medium {
+  .font-body-bold {
     font-family: var(--font-body), 'EB Garamond', serif;
-    font-weight: 500;
+    font-weight: 600;
   }
 
-  .text-caption {
-    font-family: var(--font-caption), 'Cormorant Garamond', serif;
-    font-weight: 500;
-  }
-
-  .text-ui {
-    font-family: var(--font-ui), 'Geist', sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  /* Fade-in reveal animation */
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-reveal {
-    animation: fadeIn 1s cubic-bezier(0.215, 0.61, 0.355, 1) forwards;
-  }
-
-  .animate-reveal-up {
-    animation: fadeInUp 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s forwards;
-    opacity: 0;
-  }
-
-  /* Hidden initially for reveal on scroll - but visible by default for progressive enhancement */
-  .reveal {
-    opacity: 1;
-    transition: opacity 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s,
-      transform 1s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s;
-  }
-
-  .reveal-up {
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transition: none;
-      transform: none;
-    }
+  .font-body-italic {
+    font-family: var(--font-body), 'EB Garamond', serif;
+    font-style: italic;
   }
 }
