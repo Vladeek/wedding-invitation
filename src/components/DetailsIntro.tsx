@@ -6,7 +6,7 @@ import { weddingConfig } from '@/content/wedding';
 export default function DetailsIntro() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect() => {
+  useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
