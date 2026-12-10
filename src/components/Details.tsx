@@ -73,13 +73,13 @@ export default function Details() {
         </div>
 
         <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
-          <div className="flex justify-center md:justify-start md:pl-[9%] order-2 md:order-1 md:flex-shrink-0">
-            <div className="relative w-full max-w-full md:w-[319px] md:max-w-[319px] aspect-[319/566]">
+          <div className="flex w-full md:w-auto justify-center md:justify-start md:pl-[9%] order-2 md:order-1 md:flex-shrink-0">
+            <div className="relative w-full max-w-[326px] md:w-[319px] md:max-w-[319px] aspect-[319/566]">
               <Image
                 src="/images/fabric-collage.png"
                 alt="Dress code colors"
                 fill
-                sizes="(max-width: 768px) 100vw, 319px"
+                sizes="(max-width: 768px) 326px, 319px"
                 className="object-contain"
               />
             </div>
