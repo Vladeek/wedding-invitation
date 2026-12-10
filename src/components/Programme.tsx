@@ -20,7 +20,7 @@ export default function Programme() {
                 <div key={index} className="relative">
                   {(index === 0 || index === 1 || index === 4) && (
                     <div className="absolute -left-12 top-0 w-8 flex flex-col items-center text-[color:var(--c-quote)]">
-                      <div className="text-4xl leading-none">"</div>
+                      <div className="text-4xl leading-none">&ldquo;</div>
                       <div className="w-0.5 h-24 bg-[color:var(--c-quote)] mt-1"></div>
                     </div>
                   )}
