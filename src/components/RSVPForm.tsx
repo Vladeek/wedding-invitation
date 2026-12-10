@@ -96,8 +96,8 @@ export default function RSVPForm() {
   };
 
   const inputClassName =
-    'w-full px-4 py-3 rounded-lg border-2 border-gray-300 focus:border-[var(--c-olive)] focus:outline-none transition-colors bg-white text-body text-[16px]';
-  const labelClassName = 'block text-body-medium text-[18px] md:text-[20px] mb-2';
+    'w-full px-6 py-4 rounded-xl border-2 border-gray-300 focus:border-[var(--c-olive)] focus:outline-none transition-colors bg-white text-body text-[16px] md:text-[18px]';
+  const labelClassName = 'block text-body-medium text-[18px] md:text-[20px] mb-3';
 
   return (
     <section
@@ -107,7 +107,7 @@ export default function RSVPForm() {
     >
       {/* Centered container */}
       <div className="max-w-[800px] mx-auto">
-        <h2 className="text-display text-center text-[28px] md:text-[36px] lg:text-[40px] mb-12 tracking-[-0.03em]">
+        <h2 className="text-display text-center text-[28px] md:text-[36px] lg:text-[40px] mb-16 tracking-[-0.03em]">
           {weddingConfig.rsvp.title}
         </h2>
 
@@ -135,7 +135,7 @@ export default function RSVPForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 md:p-12 shadow-lg space-y-8">
           {/* Name */}
           <div>
             <label htmlFor="name" className={labelClassName}>
@@ -348,13 +348,15 @@ export default function RSVPForm() {
           )}
 
           {/* Submit button */}
-          <button
-            type="submit"
-            disabled={status === 'submitting' || !formData.attending}
-            className="w-full md:w-auto md:mx-auto md:block h-[68px] px-12 bg-[var(--c-olive)] text-[var(--c-nav-mobile)] rounded-full text-ui text-[16px] transition-colors hover:bg-[var(--c-olive-hover)] disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {status === 'submitting' ? 'Отправка...' : 'Отправить'}
-          </button>
+          <div className="flex justify-center pt-4">
+            <button
+              type="submit"
+              disabled={status === 'submitting' || !formData.attending}
+              className="w-full md:w-auto min-w-[280px] h-[68px] px-12 bg-[var(--c-olive)] text-[var(--c-nav-mobile)] rounded-full text-ui text-[14px] md:text-[16px] transition-colors hover:bg-[var(--c-olive-hover)] disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {status === 'submitting' ? 'Отправка...' : 'Отправить'}
+            </button>
+          </div>
         </form>
       </div>
     </section>
