@@ -45,7 +45,7 @@ export default function Details() {
   const { title, venue, dressCode } = weddingConfig.details;
 
   return (
-    <section className="pt-0 md:pt-[34px] pb-24 px-8">
+    <section className="pt-12 md:pt-[34px] pb-24 px-8">
       <div className="max-w-[1280px] mx-auto">
         <h2 className="font-display text-[clamp(42px,11vw,140px)] md:text-[140px] leading-none tracking-tight text-center md:text-right mb-8 md:mb-[68px]">
           {title}
@@ -72,9 +72,9 @@ export default function Details() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-          <div className="flex justify-center md:justify-start md:pl-[9%] order-2 md:order-1">
-            <div className="relative w-full max-w-full md:max-w-[319px] aspect-[319/566]">
+        <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
+          <div className="flex justify-center md:justify-start md:pl-[9%] order-2 md:order-1 md:flex-shrink-0">
+            <div className="relative w-full max-w-full md:w-[319px] md:max-w-[319px] aspect-[319/566]">
               <Image
                 src="/images/fabric-collage.png"
                 alt="Dress code colors"
@@ -85,7 +85,7 @@ export default function Details() {
             </div>
           </div>
 
-          <div className="text-center max-w-[600px] mx-auto md:mr-0 order-1 md:order-2">
+          <div className="text-center w-full max-w-[650px] md:max-w-[640px] mx-auto md:mx-0 md:flex-1 order-1 md:order-2">
             <div className="mb-4 md:mb-6">
               <p className="font-body-bold text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px]">
                 {dressCode.title}
