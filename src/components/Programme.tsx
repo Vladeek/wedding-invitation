@@ -8,7 +8,7 @@ export default function Programme() {
   return (
     <section className="pt-[181px] pb-20 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(36px,9.5vw,145px)] md:text-[145px] leading-[1.05] tracking-tight mb-[12.5px] text-center">
+        <h2 className="font-display text-[clamp(36px,9.5vw,145px)] md:text-[145px] leading-[0.85] tracking-tight mb-[12.5px] text-center">
           <span className="block">{line1}</span>
           <span className="block">{line2}</span>
         </h2>
