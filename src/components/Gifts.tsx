@@ -5,10 +5,10 @@ export default function Gifts() {
   const { title, text } = weddingConfig.gifts;
 
   return (
-    <section className="py-16 md:py-16 px-8">
+    <section className="py-12 md:py-16 px-8">
       <div className="max-w-[1280px] mx-auto">
         <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-start">
-          <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1 mb-8 lg:mb-0">
+          <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1">
             <h2 className="font-body text-[clamp(24px,3vw,29px)] mb-6 md:mb-8">
               {title}
             </h2>
@@ -21,13 +21,13 @@ export default function Gifts() {
             </div>
           </div>
 
-          <div className="lg:flex-shrink-0 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[300px] lg:w-[488px] aspect-[488/650]">
+          <div className="hidden lg:block lg:flex-shrink-0">
+            <div className="relative w-[488px] h-[650px]">
               <Image
                 src="/images/lilies.png"
                 alt="White lilies"
                 fill
-                sizes="(max-width: 1024px) 300px, 488px"
+                sizes="488px"
                 className="object-cover"
               />
             </div>
