@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="bg-[color:var(--c-beige)] py-16 md:py-20 mt-20 md:mt-40">
+    <footer className="bg-[color:var(--c-beige)] py-24 md:py-[88px] mt-20 md:mt-40">
       <div className="max-w-[1280px] mx-auto px-8 text-center">
         <p className="font-body text-[15px] md:text-[16px] text-[color:var(--c-footer-text)] leading-[1.6]">
           Vladislav<br />& Daria
