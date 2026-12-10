@@ -25,93 +25,82 @@ export const weddingConfig = {
 
   /**
    * Дата и время / Date and time
-   * ИЗВЕСТНО: 28 августа 2027
-   * PLACEHOLDER: Точное время начала церемонии еще не определено
+   * KNOWN: 28 августа 2027, Суббота
+   * UNKNOWN: Точное время начала церемонии
    */
   date: {
     day: 28,
     month: 8, // август
     year: 2027,
-    // PLACEHOLDER: Укажите точное время начала церемонии
-    ceremonyStartTime: "15:00", // Формат: "HH:MM" (пример: "15:00")
-    ceremonyStartTimePlaceholder: true, // Удалить эту строку, когда время будет определено
+    ceremonyStartTime: null, // Время еще не определено
+    ceremonyStartTimePlaceholder: true,
     displayDate: "28 августа 2027",
     displayDateShort: "28.08.2027",
     weekday: "Суббота",
+    full: "Суббота, 28 августа 2027",
     timezone: "Europe/Minsk", // Для countdown
   },
 
   /**
    * Место проведения / Venue
-   * ИЗВЕСТНО: Усадьба «Малиновка», Беларусь. Регистрация выездная.
+   * KNOWN: Усадьба «Малиновка», Беларусь
+   * UNKNOWN: Точный адрес, координаты
    */
   venue: {
     name: "Усадьба «Малиновка»",
-    type: "Банкет и празднование", // Banquet venue
+    type: "Банкет и празднование",
     country: "Беларусь",
-    // PLACEHOLDER: Укажите полный адрес площадки
-    address: "PLACEHOLDER: Полный адрес усадьбы «Малиновка»",
-    addressPlaceholder: true, // Удалить, когда адрес будет заполнен
-    // PLACEHOLDER: Укажите координаты для карты (широта, долгота)
-    coordinates: {
-      lat: 53.9, // PLACEHOLDER: широта (пример: 53.9045)
-      lng: 27.5, // PLACEHOLDER: долгота (пример: 27.5615)
-    },
-    coordinatesPlaceholder: true, // Удалить, когда координаты будут заполнены
+    address: null, // Уточняется
+    addressPlaceholder: true,
+    coordinates: null, // Уточняются
+    coordinatesPlaceholder: true,
   },
 
   /**
    * Регистрация / Ceremony
+   * KNOWN: Выездная регистрация (off-site)
+   * UNKNOWN: Точное место
    */
   ceremony: {
     type: "Выездная регистрация",
-    // PLACEHOLDER: Укажите место проведения регистрации
-    location: "PLACEHOLDER: Место проведения выездной регистрации",
-    locationPlaceholder: true, // Удалить, когда место будет заполнено
+    location: null, // Место уточняется
+    locationPlaceholder: true,
   },
 
   /**
    * Программа дня / Schedule
-   * PLACEHOLDER: Все временные метки и детали программы
+   * UNKNOWN: Вся программа уточняется
    */
   schedule: [
     {
-      time: "PLACEHOLDER: 15:00", // Пример: "15:00"
-      title: "Начало церемонии",
-      description: "Выездная регистрация",
+      time: null, // Уточняется
+      title: "Выездная регистрация",
+      description: "Время уточняется",
       placeholder: true,
     },
     {
-      time: "PLACEHOLDER: 16:00", // Пример: "16:00"
+      time: null, // Уточняется
       title: "Фотосессия",
-      description: "PLACEHOLDER: Место проведения фотосессии",
+      description: "Время уточняется",
       placeholder: true,
     },
     {
-      time: "PLACEHOLDER: 18:00", // Пример: "18:00"
-      title: "Начало банкета",
+      time: null, // Уточняется
+      title: "Банкет",
       description: "Усадьба «Малиновка»",
-      placeholder: true,
-    },
-    {
-      time: "PLACEHOLDER: 00:00", // Пример: "00:00"
-      title: "Завершение вечера",
-      description: "",
       placeholder: true,
     },
   ],
 
   /**
    * Дресс-код / Dress code
-   * PLACEHOLDER: Опишите дресс-код и цветовую палитру
+   * UNKNOWN: Уточняется
    */
   dressCode: {
     title: "Дресс-код",
-    // PLACEHOLDER: Добавьте описание дресс-кода
-    description: "PLACEHOLDER: Описание дресс-кода и рекомендуемой цветовой палитры для гостей",
+    description: "Описание дресс-кода и рекомендуемой цветовой палитры для гостей уточняется",
     descriptionPlaceholder: true,
-    // PLACEHOLDER: Укажите рекомендуемые цвета (если есть)
-    colors: ["PLACEHOLDER: #7D7662", "PLACEHOLDER: #E1DBCB"], // Примеры из палитры
+    colors: [], // Уточняются
     colorsPlaceholder: true,
   },
 
@@ -152,21 +141,19 @@ export const weddingConfig = {
 
   /**
    * Информация о трансфере и размещении / Travel & stay
-   * PLACEHOLDER: Вся информация о логистике
+   * UNKNOWN: Уточняется
    */
   travel: {
     title: "Как добраться и размещение",
     cards: [
       {
         title: "Как добраться",
-        // PLACEHOLDER: Инструкции по проезду
-        content: "PLACEHOLDER: Подробные инструкции, как добраться до усадьбы «Малиновка». Информация о трансфере для гостей.",
+        content: "Подробные инструкции, как добраться до усадьбы «Малиновка», скоро добавим. Информация о трансфере для гостей уточняется.",
         contentPlaceholder: true,
       },
       {
         title: "Где остановиться",
-        // PLACEHOLDER: Рекомендации по размещению
-        content: "PLACEHOLDER: Рекомендации по отелям и гостиницам поблизости. Информация о возможности ночевки на территории усадьбы (если доступна).",
+        content: "Рекомендации по отелям и гостиницам поблизости скоро добавим. Информация о возможности ночевки на территории усадьбы уточняется.",
         contentPlaceholder: true,
       },
     ],
@@ -176,11 +163,11 @@ export const weddingConfig = {
    * Список подарков / Registry (optional, can be hidden)
    */
   registry: {
-    enabled: false, // Показывать или скрыть секцию
+    enabled: true, // Показывать секцию
     title: "Список желаний",
     description: "Ваше присутствие — самый ценный подарок. Если вы хотите сделать вклад, мы будем благодарны.",
     buttonText: "Перейти к списку",
-    buttonUrl: "PLACEHOLDER: URL списка подарков",
+    buttonUrl: null, // Уточняется
     buttonUrlPlaceholder: true,
   },
 
@@ -200,12 +187,11 @@ export const weddingConfig = {
 
   /**
    * Контакты / Contacts
-   * PLACEHOLDER: Контактная информация для вопросов
+   * UNKNOWN: Уточняется
    */
   contacts: {
-    // PLACEHOLDER: Email или телефон для вопросов
-    email: "PLACEHOLDER: email@example.com",
-    phone: "PLACEHOLDER: +375 XX XXX-XX-XX",
+    email: null, // Уточняется
+    phone: null, // Уточняется
     contactsPlaceholder: true,
   },
 
@@ -225,27 +211,25 @@ export const weddingConfig = {
  * Helper для генерации URL карты
  * Map URL helper
  */
-export const getMapUrl = () => {
-  const { coordinates } = weddingConfig.venue;
-  
-  if (weddingConfig.venue.coordinatesPlaceholder) {
-    return `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2350.1234567890123!2d27.5615!3d53.9045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTPCsDU0JzE2LjIiTiAyN8KwMzMnNDEuNCJF!5e0!3m2!1sru!2sby!4v1234567890123!5m2!1sru!2sby`;
+export const getMapUrl = (): string | null => {
+  if (weddingConfig.venue.coordinatesPlaceholder || !weddingConfig.venue.coordinates) {
+    return null; // Координаты не указаны
   }
-
+  
+  const { coordinates } = weddingConfig.venue;
   // Google Maps Embed API (using coordinates directly)
   return `https://www.google.com/maps/embed/v1/place?key=YOUR_API_KEY&q=${coordinates.lat},${coordinates.lng}&zoom=14`;
 };
 
 /**
  * Helper для countdown
- * Target datetime for countdown
+ * Target datetime for countdown - uses noon (12:00) as placeholder time
  */
 export const getWeddingDateTime = (): Date => {
   const { date } = weddingConfig;
-  // Используем полдень как placeholder, если время не указано
-  const [hours, minutes] = date.ceremonyStartTimePlaceholder 
-    ? [15, 0] 
-    : date.ceremonyStartTime.split(':').map(Number);
+  // Используем полдень (12:00) когда точное время не указано
+  const hours = 12;
+  const minutes = 0;
   
   return new Date(date.year, date.month - 1, date.day, hours, minutes, 0);
 };
