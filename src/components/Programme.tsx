@@ -6,11 +6,11 @@ export default function Programme() {
   const [line1, line2] = title.split('\n');
 
   return (
-    <section className="py-12 md:py-20 px-8">
+    <section className="pt-56 pb-20 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(70px,12vw,190px)] leading-[1.0] tracking-tight mb-12 md:mb-20 text-center">
+        <h2 className="font-display text-[150px] leading-none tracking-tight mb-16 text-center">
           <span className="block">{line1}</span>
-          <span className="block">{line2}</span>
+          <span className="block mt-[6px]">{line2}</span>
         </h2>
 
         <div className="flex flex-col lg:flex-row lg:gap-12 items-start">

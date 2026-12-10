@@ -3,15 +3,15 @@ import { weddingConfig } from '@/content/wedding';
 export default function Hero() {
   return (
     <section className="relative px-8">
-      <div className="h-[258px] hidden md:block"></div>
+      <div className="h-[311px] hidden md:block"></div>
       <div className="h-16 md:hidden"></div>
       <div className="max-w-[1280px] mx-auto">
-        <div className="relative pb-20 md:pb-24">
-          <h1 className="font-display text-[clamp(60px,12vw,155px)] leading-[0.9] tracking-tight">
-            <span className="block text-[color:var(--c-olive)] text-right md:pr-[29%]">VLADISLAV</span>
-            <span className="block text-[color:var(--c-olive)] text-right md:pr-[29%]">& DARIA</span>
+        <div className="relative pb-56">
+          <h1 className="font-display text-[150px] leading-none tracking-tight">
+            <span className="block text-[color:var(--c-olive)] text-right pr-[12.5%]">VLADISLAV</span>
+            <span className="block text-[color:var(--c-olive)] text-right pr-[12.5%] mt-[19px]">& DARIA</span>
           </h1>
-          <div className="font-display text-[clamp(28px,4vw,55px)] text-[color:var(--c-olive)] leading-none tracking-tight text-center md:text-left md:absolute md:left-[7.4%] md:bottom-[88px]">
+          <div className="font-display text-[52px] text-[color:var(--c-olive)] leading-none tracking-tight absolute left-[9.4%] top-[266px]">
             {weddingConfig.date.display}
           </div>
         </div>
