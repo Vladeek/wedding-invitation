@@ -6,7 +6,7 @@ interface Card {
   id: string;
   label: string;
   image: string;
-  overlay: number;
+  overlay: number; // 0.1, 0.2, 0.3, 0.2
 }
 
 const cards: Card[] = [
@@ -37,7 +37,7 @@ const cards: Card[] = [
 ];
 
 export default function LinkCards() {
-  const cardsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const cardsRef = useRef<(HTMLAnchorElement | null)[]>([]);
 
   useEffect(() => {
     const observerOptions = {
@@ -77,36 +77,37 @@ export default function LinkCards() {
   };
 
   return (
-    <section className="py-12 md:py-16 px-6 md:px-0">
-      <div className="max-w-[1024px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-        {cards.map((card, index) => (
-          <button
-            key={card.id}
-            ref={(el) => {
-              cardsRef.current[index] = el;
-            }}
-            onClick={() => scrollToSection(card.id)}
-            className="reveal reveal-up relative h-[320px] md:h-[400px] lg:h-[600px] rounded-[var(--radius-card)] overflow-hidden group cursor-pointer"
-            style={{
-              backgroundImage: `url(${card.image})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            }}
-            aria-label={`Перейти к разделу ${card.label}`}
-          >
-            {/* Overlay */}
-            <div
-              className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-80"
-              style={{ backgroundColor: `rgba(0, 0, 0, ${card.overlay})` }}
-            />
+    <section className="py-12 px-6 md:px-0 flex flex-wrap justify-center gap-6">
+      {cards.map((card, index) => (
+        <a
+          key={card.id}
+          ref={(el) => {
+            cardsRef.current[index] = el;
+          }}
+          href={`#${card.id}`}
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToSection(card.id);
+          }}
+          className="reveal relative w-[320px] h-[320px] md:w-[300px] md:h-[400px] lg:w-[500px] lg:h-[600px] rounded-[var(--radius-card)] overflow-hidden group cursor-pointer flex items-center justify-center"
+          style={{
+            backgroundImage: `url(${card.image})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
+        >
+          {/* Overlay with specific opacity per card */}
+          <div
+            className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-80"
+            style={{ backgroundColor: `rgba(0, 0, 0, ${card.overlay})` }}
+          />
 
-            {/* Label */}
-            <span className="absolute inset-0 flex items-center justify-center text-white text-[28px] md:text-[32px] uppercase leading-tight z-10 px-8 text-center">
-              {card.label}
-            </span>
-          </button>
-        ))}
-      </div>
+          {/* Centered white label - uppercase */}
+          <span className="relative z-10 text-white text-[28px] md:text-[32px] uppercase leading-tight text-center px-8">
+            {card.label}
+          </span>
+        </a>
+      ))}
     </section>
   );
 }
