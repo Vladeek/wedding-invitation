@@ -22,7 +22,7 @@ function ParagraphBlock({ lines }: { lines: string[] }) {
       {paragraphs.map((para, pIndex) => (
         <p
           key={pIndex}
-          className={`font-body text-[18px] leading-[1.35] ${pIndex < paragraphs.length - 1 ? 'mb-6' : ''}`}
+          className={`font-body text-[18px] md:text-[26px] leading-[1.35] md:leading-[33px] ${pIndex < paragraphs.length - 1 ? 'mb-6 md:mb-8' : ''}`}
         >
           {para.map((line, i) => (
             <span key={i}>
@@ -49,7 +49,7 @@ export default function Gifts() {
       <div className="max-w-[1280px] mx-auto">
         <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-center">
           <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1 mb-8 lg:mb-0">
-            <h2 className="font-body text-[clamp(24px,3vw,29px)] mb-6 md:mb-8">
+            <h2 className="font-body text-[clamp(24px,3vw,29px)] md:text-[26px] leading-[1.35] md:leading-[33px] mb-6 md:mb-8">
               {title}
             </h2>
             <ParagraphBlock lines={text} />

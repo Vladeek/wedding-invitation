@@ -15,7 +15,7 @@ export default function Programme() {
 
         <div className="flex flex-col lg:flex-row lg:gap-12 items-start">
           <div className="relative max-md:pl-0 pl-[6.25%] lg:flex-1 w-full min-w-0">
-            <div className="space-y-9">
+            <div className="space-y-9 md:space-y-10">
               {items.map((item, index) => (
                 <div key={index} className="relative">
                   {(index === 0 || index === 1 || index === 4) && (
@@ -27,19 +27,19 @@ export default function Programme() {
                   <div className="text-center max-w-[696px] mx-auto">
                     {index === 4 ? (
                       <>
-                        <p className="font-body-bold text-[18px] leading-[1.35]">
+                        <p className="font-body-bold text-[18px] md:text-[26px] leading-[1.35] md:leading-[34px]">
                           {item.time}
                         </p>
-                        <p className="font-body-bold text-[18px] leading-[1.35]">
+                        <p className="font-body-bold text-[18px] md:text-[26px] leading-[1.35] md:leading-[34px]">
                           {item.titleFr}
                         </p>
                       </>
                     ) : (
-                      <p className="font-body-bold text-[18px] leading-[1.35]">
+                      <p className="font-body-bold text-[18px] md:text-[26px] leading-[1.35] md:leading-[34px]">
                         {item.time} | {item.titleFr}
                       </p>
                     )}
-                    <p className="font-body-italic text-[19px] leading-[1.35] mt-1">
+                    <p className="font-body-italic text-[19px] md:text-[27px] leading-[1.35] md:leading-[34px] mt-1">
                       {item.descriptionRu.split('\n').map((line, i) => (
                         <span key={i}>
                           {line}

@@ -22,7 +22,7 @@ function ParagraphBlock({ lines }: { lines: string[] }) {
       {paragraphs.map((para, pIndex) => (
         <p
           key={pIndex}
-          className={`font-body text-[18px] leading-[1.35] ${pIndex < paragraphs.length - 1 ? 'mb-6' : ''}`}
+          className={`font-body text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px] ${pIndex < paragraphs.length - 1 ? 'mb-6 md:mb-8' : ''}`}
         >
           {para.map((line, i) => (
             <span key={i}>
@@ -53,7 +53,7 @@ export default function Details() {
 
         <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20 md:mb-32 items-center">
           <div className="text-center max-w-[550px] mx-auto">
-            <h3 className="font-body-bold italic text-[18px] leading-[1.35] mb-6 md:mb-8">
+            <h3 className="font-body-bold italic text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px] mb-6 md:mb-8">
               {venue.title}
             </h3>
             <ParagraphBlock lines={venue.lines} />
@@ -87,10 +87,10 @@ export default function Details() {
 
           <div className="text-center max-w-[600px] mx-auto md:mr-0 order-1 md:order-2">
             <div className="mb-4 md:mb-6">
-              <p className="font-body-bold text-[18px] leading-[1.35]">
+              <p className="font-body-bold text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px]">
                 {dressCode.title}
               </p>
-              <p className="font-body-bold text-[18px] leading-[1.35]">
+              <p className="font-body-bold text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px]">
                 {dressCode.subtitle}
               </p>
             </div>
