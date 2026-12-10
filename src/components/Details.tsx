@@ -5,9 +5,9 @@ export default function Details() {
   const { title, venue, dressCode } = weddingConfig.details;
 
   return (
-    <section className="pt-64 pb-20 px-8">
+    <section className="pt-8 pb-16 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[150px] leading-none tracking-tight text-right pr-[1.25%] mb-16">
+        <h2 className="font-display text-[155px] leading-none tracking-tight text-right pr-[1.25%] mb-16">
           {title}
         </h2>
 

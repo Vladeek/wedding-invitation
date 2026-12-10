@@ -6,16 +6,16 @@ export default function Programme() {
   const [line1, line2] = title.split('\n');
 
   return (
-    <section className="pt-56 pb-20 px-8">
+    <section className="pt-24 pb-12 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[150px] leading-none tracking-tight mb-16 text-center">
+        <h2 className="font-display text-[155px] leading-none tracking-tight mb-8 text-center">
           <span className="block">{line1}</span>
           <span className="block mt-[6px]">{line2}</span>
         </h2>
 
         <div className="flex flex-col lg:flex-row lg:gap-12 items-start">
           <div className="relative pl-[6.25%] lg:flex-1">
-            <div className="space-y-10">
+            <div className="space-y-9">
               {items.map((item, index) => (
                 <div key={index} className="relative">
                   {(index === 0 || index === 1 || index === 4) && (
