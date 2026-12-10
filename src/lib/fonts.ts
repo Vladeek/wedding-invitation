@@ -3,14 +3,17 @@
  * Based on the owner's mockup design
  */
 
-import { Forum, EB_Garamond } from 'next/font/google';
+import { Bellefair, EB_Garamond } from 'next/font/google';
 
 /**
- * Display font for titles (Forum)
+ * Display font for titles (Bellefair)
+ * Thin, elegant serif with high contrast and small flared terminals
+ * Matches the mockup's display typography
+ * Note: Bellefair doesn't support Cyrillic, using Latin subset only
  */
-export const forum = Forum({
+export const bellefair = Bellefair({
   weight: '400',
-  subsets: ['latin', 'cyrillic'],
+  subsets: ['latin'],
   display: 'swap',
   variable: '--font-display',
 });
@@ -31,6 +34,6 @@ export const ebGaramond = EB_Garamond({
  * Combined className to apply all fonts
  */
 export const fontsClassName = [
-  forum.variable,
+  bellefair.variable,
   ebGaramond.variable,
 ].join(' ');

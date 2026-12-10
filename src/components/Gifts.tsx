@@ -1,33 +1,67 @@
 import { weddingConfig } from '@/content/wedding';
 import Image from 'next/image';
 
+function ParagraphBlock({ lines }: { lines: string[] }) {
+  const paragraphs: string[][] = [];
+  let current: string[] = [];
+
+  for (const line of lines) {
+    if (line === '') {
+      if (current.length) {
+        paragraphs.push(current);
+        current = [];
+      }
+    } else {
+      current.push(line);
+    }
+  }
+  if (current.length) paragraphs.push(current);
+
+  return (
+    <div>
+      {paragraphs.map((para, pIndex) => (
+        <p
+          key={pIndex}
+          className={`font-body text-[18px] md:text-[26px] leading-[1.35] md:leading-[33px] ${pIndex < paragraphs.length - 1 ? 'mb-6 md:mb-8' : ''}`}
+        >
+          {para.map((line, i) => (
+            <span key={i}>
+              {line}
+              {i < para.length - 1 && (
+                <>
+                  <br className="hidden md:inline" />
+                  <span className="md:hidden"> </span>
+                </>
+              )}
+            </span>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export default function Gifts() {
   const { title, text } = weddingConfig.gifts;
 
   return (
-    <section className="py-10 md:py-16 px-8">
+    <section className="pt-32 md:pt-[105px] pb-24 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-start">
-          <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1">
-            <h2 className="font-body text-[clamp(24px,3vw,29px)] mb-4 md:mb-6">
+        <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-center">
+          <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1 mb-8 lg:mb-0">
+            <h2 className="font-body text-[clamp(24px,3vw,29px)] md:text-[26px] leading-[1.35] md:leading-[33px] mb-6 md:mb-8">
               {title}
             </h2>
-            <div className="space-y-1">
-              {text.map((line, index) => (
-                <p key={index} className="font-body text-[clamp(18px,2vw,27px)] leading-[1.5]">
-                  {line}
-                </p>
-              ))}
-            </div>
+            <ParagraphBlock lines={text} />
           </div>
 
-          <div className="hidden lg:flex lg:flex-shrink-0 justify-end">
-            <div className="relative w-[488px] h-[650px]">
+          <div className="lg:flex-shrink-0 w-full max-w-full lg:w-[488px]">
+            <div className="relative w-full aspect-[488/650] lg:w-[488px] lg:h-[650px]">
               <Image
                 src="/images/lilies.png"
                 alt="White lilies"
                 fill
-                sizes="488px"
+                sizes="(max-width: 1024px) 100vw, 488px"
                 className="object-cover"
               />
             </div>

@@ -1,72 +1,100 @@
 import { weddingConfig } from '@/content/wedding';
 import Image from 'next/image';
 
+function ParagraphBlock({ lines }: { lines: string[] }) {
+  const paragraphs: string[][] = [];
+  let current: string[] = [];
+
+  for (const line of lines) {
+    if (line === '') {
+      if (current.length) {
+        paragraphs.push(current);
+        current = [];
+      }
+    } else {
+      current.push(line);
+    }
+  }
+  if (current.length) paragraphs.push(current);
+
+  return (
+    <div>
+      {paragraphs.map((para, pIndex) => (
+        <p
+          key={pIndex}
+          className={`font-body text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px] ${pIndex < paragraphs.length - 1 ? 'mb-6 md:mb-8' : ''}`}
+        >
+          {para.map((line, i) => (
+            <span key={i}>
+              {line}
+              {i < para.length - 1 && (
+                <>
+                  <br className="hidden md:inline" />
+                  <span className="md:hidden"> </span>
+                </>
+              )}
+            </span>
+          ))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 export default function Details() {
   const { title, venue, dressCode } = weddingConfig.details;
 
   return (
-    <section className="py-10 md:py-16 px-8">
+    <section className="pt-12 md:pt-[34px] pb-24 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(50px,10vw,150px)] leading-[1.05] tracking-tight text-left ml-16 mb-8 md:mb-14">
+        <h2 className="font-display text-[clamp(42px,11vw,140px)] md:text-[140px] leading-none tracking-tight text-center md:text-right mb-8 md:mb-[68px]">
           {title}
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-14 md:mb-20 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20 md:mb-[303px] items-center">
           <div className="text-center max-w-[550px] mx-auto">
-            <h3 className="font-body-bold italic text-[clamp(18px,2vw,27px)] mb-6 md:mb-8">
+            <h3 className="font-body-bold italic text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px] mb-6 md:mb-8">
               {venue.title}
             </h3>
-            <div className="space-y-1">
-              {venue.lines.map((line, index) => (
-                <p key={index} className="font-body text-[clamp(18px,2vw,27px)] leading-[1.5]">
-                  {line}
-                </p>
-              ))}
-            </div>
+            <ParagraphBlock lines={venue.lines} />
           </div>
 
           <div className="flex justify-center items-center">
-            <div className="relative w-full max-w-[402px] aspect-[402/289]">
+            <div className="relative w-full max-w-[260px] md:max-w-[402px] aspect-[402/289]">
               <Image
                 src="/images/malinovka-logo.png"
                 alt="Malinovka Event Hall"
                 fill
-                sizes="(max-width: 768px) 100vw, 402px"
+                sizes="(max-width: 768px) 260px, 402px"
                 className="object-contain"
               />
             </div>
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-          <div className="flex justify-center md:justify-start md:pl-[9%]">
-            <div className="relative w-full max-w-[319px] aspect-[319/566]">
+        <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
+          <div className="flex w-full md:w-auto justify-center md:justify-start md:pl-[9%] order-2 md:order-1 md:flex-shrink-0">
+            <div className="relative w-full max-w-[326px] md:w-[319px] md:max-w-[319px] aspect-[319/566]">
               <Image
                 src="/images/fabric-collage.png"
                 alt="Dress code colors"
                 fill
-                sizes="(max-width: 768px) 100vw, 319px"
+                sizes="(max-width: 768px) 326px, 319px"
                 className="object-contain"
               />
             </div>
           </div>
 
-          <div className="text-center max-w-[600px] mx-auto md:mr-0">
+          <div className="text-center w-full max-w-[650px] md:max-w-[640px] mx-auto md:mx-0 md:flex-1 order-1 md:order-2">
             <div className="mb-4 md:mb-6">
-              <p className="font-body-bold text-[clamp(18px,2vw,27px)] leading-[1.5]">
+              <p className="font-body-bold text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px]">
                 {dressCode.title}
               </p>
-              <p className="font-body-bold text-[clamp(18px,2vw,27px)] leading-[1.5]">
+              <p className="font-body-bold text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px]">
                 {dressCode.subtitle}
               </p>
             </div>
-            <div className="space-y-1">
-              {dressCode.text.map((line, index) => (
-                <p key={index} className="font-body text-[clamp(18px,2vw,27px)] leading-[1.5]">
-                  {line}
-                </p>
-              ))}
-            </div>
+            <ParagraphBlock lines={dressCode.text} />
           </div>
         </div>
       </div>

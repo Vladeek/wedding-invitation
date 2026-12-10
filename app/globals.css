@@ -11,6 +11,7 @@
     --c-beige: #e1dbcb;
     --c-quote: #aaaaaa;
     --c-footer-text: #938c79;
+    --c-body-text: #111111;
   }
 
   * {
@@ -33,22 +34,26 @@
 
 @layer components {
   .font-display {
-    font-family: var(--font-display), 'Forum', serif;
+    font-family: var(--font-display), 'Bellefair', serif;
     font-weight: 400;
   }
 
   .font-body {
     font-family: var(--font-body), 'EB Garamond', serif;
-    font-weight: 400;
+    font-weight: 500;
+    color: var(--c-body-text);
   }
 
   .font-body-bold {
     font-family: var(--font-body), 'EB Garamond', serif;
     font-weight: 600;
+    color: var(--c-body-text);
   }
 
   .font-body-italic {
     font-family: var(--font-body), 'EB Garamond', serif;
+    font-weight: 500;
     font-style: italic;
+    color: var(--c-body-text);
   }
 }
