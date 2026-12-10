@@ -1,124 +1,65 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import { weddingConfig } from '@/content/wedding';
 
 export default function InfoCards() {
-  const cardsRef = useRef<HTMLDivElement>(null);
+  // Filter out schedule items that are placeholders, or show them with "Время уточняется"
+  const scheduleItems = weddingConfig.schedule.map((item) => ({
+    label: item.title,
+    value: item.time || 'Время уточняется',
+  }));
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll('.reveal').forEach((el) => {
-              el.classList.add('is-visible');
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
+  const venueInfo = [
+    { label: 'Дата', value: weddingConfig.date.full },
+    { label: 'Место', value: `${weddingConfig.venue.name}, ${weddingConfig.venue.country}` },
+  ];
 
-    if (cardsRef.current) {
-      observer.observe(cardsRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+  const dressCodeInfo = [
+    { label: 'Дресс-код', value: weddingConfig.dressCode.descriptionPlaceholder ? 'Уточняется' : weddingConfig.dressCode.description },
+  ];
 
   return (
-    <>
-      {/* Image Divider */}
-      <section className="px-6 md:px-32 pb-6">
-        <div className="max-w-[1020px] mx-auto">
-          <div className="reveal h-[300px] md:h-[555px] rounded-[var(--radius-card)] bg-cover bg-center"
-            style={{
-              backgroundImage: 'url(/placeholder-photos/home-card-rsvp-and-details-image-divider-stone-roof.jpg)',
-            }}
-          />
-        </div>
-      </section>
-
-      {/* Info Cards */}
-      <section ref={cardsRef} className="py-6 md:py-12 px-6 md:px-32">
-        <div className="max-w-[1020px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Card 1: Schedule */}
-          <div className="reveal rounded-[var(--radius-card)] bg-[var(--c-card)] p-8 md:p-12 flex flex-col items-center justify-center gap-8 md:gap-12 text-center min-h-[400px] md:min-h-[600px]">
-            <div className="space-y-8 md:space-y-12 w-full">
-              <InfoItem
-                label="Дата"
-                value={`${weddingConfig.date.weekday}, ${weddingConfig.date.displayDate}`}
-              />
-              <InfoItem
-                label="Место"
-                value={`${weddingConfig.venue.name}, ${weddingConfig.venue.country}`}
-                placeholder={weddingConfig.venue.addressPlaceholder}
-              />
-              {weddingConfig.schedule.map((item, index) => (
-                <InfoItem
-                  key={index}
-                  label={item.title}
-                  value={`${item.time}${item.description ? ` — ${item.description}` : ''}`}
-                  placeholder={item.placeholder}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Card 2: Dress Code */}
-          <div className="reveal rounded-[var(--radius-card)] bg-[var(--c-card)] p-8 md:p-12 flex flex-col items-center justify-center gap-8 md:gap-12 text-center min-h-[400px] md:min-h-[600px]">
-            <div className="space-y-8 md:space-y-12 w-full">
-              <InfoItem
-                label={weddingConfig.dressCode.title}
-                value={weddingConfig.dressCode.description}
-                placeholder={weddingConfig.dressCode.descriptionPlaceholder}
-              />
-              {weddingConfig.dressCode.colors.length > 0 && (
-                <div className="pt-4">
-                  <div className="flex justify-center gap-4">
-                    {weddingConfig.dressCode.colors.map((color, index) => (
-                      <div
-                        key={index}
-                        className="w-12 h-12 rounded-full border-2 border-black/10"
-                        style={{ backgroundColor: color }}
-                        aria-label={`Рекомендуемый цвет ${index + 1}`}
-                      />
-                    ))}
-                  </div>
-                  {weddingConfig.dressCode.colorsPlaceholder && (
-                    <p className="mt-2 text-xs opacity-50">[PLACEHOLDER цвета]</p>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
-function InfoItem({
-  label,
-  value,
-  placeholder,
-}: {
-  label: string;
-  value: string;
-  placeholder?: boolean;
-}) {
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="text-body-medium text-[22px] md:text-[24px] leading-tight tracking-[-0.01em]">
-        {label}
+    <section className="py-6 px-6 md:px-32 md:py-12">
+      {/* Image divider - rounded photo */}
+      <div className="mb-6 md:mb-12 max-w-[1020px] mx-auto">
+        <div
+          className="h-[400px] md:h-[555px] rounded-[var(--radius-card)] bg-cover bg-center"
+          style={{
+            backgroundImage: 'url(/placeholder-photos/home-card-rsvp-and-details-image-divider-stone-roof.jpg)',
+          }}
+        />
       </div>
-      <div className="text-body text-[22px] md:text-[26px] lg:text-[28px] leading-[1.2] tracking-[-0.01em]">
-        {value}
-        {placeholder && (
-          <span className="block mt-2 text-xs opacity-50">[PLACEHOLDER]</span>
-        )}
+
+      {/* Two info cards side by side on desktop, stacked on mobile */}
+      <div className="max-w-[1020px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Card 1: Date, Venue, Schedule */}
+        <div className="reveal bg-[var(--c-card)] rounded-[var(--radius-card)] p-16 md:py-16 md:px-12 flex flex-col items-center justify-center gap-12 text-center min-h-[400px] md:min-h-[600px]">
+          {[...venueInfo, ...scheduleItems].map((item, index) => (
+            <div key={index} className="flex flex-col gap-2">
+              <div className="text-body-medium text-[22px] md:text-[24px] tracking-[-0.01em]">
+                {item.label}
+              </div>
+              <div className="text-body text-[26px] md:text-[28px] tracking-[-0.01em] leading-[1.2]">
+                {item.value}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Card 2: Dress code */}
+        <div className="reveal bg-[var(--c-card)] rounded-[var(--radius-card)] p-16 md:py-16 md:px-12 flex flex-col items-center justify-center gap-12 text-center min-h-[400px] md:min-h-[600px]">
+          {dressCodeInfo.map((item, index) => (
+            <div key={index} className="flex flex-col gap-2">
+              <div className="text-body-medium text-[22px] md:text-[24px] tracking-[-0.01em]">
+                {item.label}
+              </div>
+              <div className="text-body text-[26px] md:text-[28px] tracking-[-0.01em] leading-[1.2]">
+                {item.value}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

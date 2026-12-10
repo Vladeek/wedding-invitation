@@ -43,22 +43,27 @@ export default function Registry() {
         }}
       />
 
-      {/* Content */}
-      <div className="relative z-10 max-w-[319px] md:max-w-[684px] px-6 text-center space-y-8">
+      {/* Content - centered */}
+      <div className="relative z-10 max-w-[319px] md:max-w-[684px] px-6 text-center space-y-6 md:space-y-8">
         <h2 className="text-display text-white text-[24px] md:text-[32px] leading-[1.1] tracking-[-0.03em]">
           {weddingConfig.registry.title}
         </h2>
         <p className="text-body text-white text-[22px] md:text-[28px] leading-[1.2] tracking-[-0.01em]">
           {weddingConfig.registry.description}
         </p>
-        <a
-          href={weddingConfig.registry.buttonUrl}
-          className="inline-flex items-center justify-center w-full md:w-[511px] h-[68px] px-6 bg-[var(--c-olive)] text-[var(--c-nav-mobile)] rounded-full text-ui text-base transition-colors hover:bg-[var(--c-olive-hover)]"
-        >
-          {weddingConfig.registry.buttonText}
-        </a>
-        {weddingConfig.registry.buttonUrlPlaceholder && (
-          <p className="text-white text-xs opacity-70">[PLACEHOLDER URL]</p>
+        
+        {/* Only show button if URL is configured */}
+        {!weddingConfig.registry.buttonUrlPlaceholder && weddingConfig.registry.buttonUrl ? (
+          <a
+            href={weddingConfig.registry.buttonUrl}
+            className="inline-flex items-center justify-center w-full md:w-[511px] h-[68px] px-6 bg-[var(--c-olive)] text-[var(--c-nav-mobile)] rounded-full text-ui text-[16px] transition-colors hover:bg-[var(--c-olive-hover)]"
+          >
+            {weddingConfig.registry.buttonText}
+          </a>
+        ) : (
+          <p className="text-white text-[18px] md:text-[20px] opacity-80">
+            Ссылка скоро добавится
+          </p>
         )}
       </div>
     </section>
