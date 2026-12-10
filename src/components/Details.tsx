@@ -5,13 +5,13 @@ export default function Details() {
   const { title, venue, dressCode } = weddingConfig.details;
 
   return (
-    <section className="py-16 md:py-24 px-8">
+    <section className="py-10 md:py-16 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(50px,10vw,150px)] leading-[1.05] tracking-tight text-left md:text-right md:pr-[2%] mb-12 md:mb-20">
+        <h2 className="font-display text-[clamp(50px,10vw,150px)] leading-[1.05] tracking-tight text-left md:text-right md:pr-[2%] mb-8 md:mb-14">
           {title}
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20 md:mb-32 items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-14 md:mb-20 items-center">
           <div className="text-center max-w-[550px] mx-auto">
             <h3 className="font-body-bold italic text-[clamp(18px,2vw,27px)] mb-6 md:mb-8">
               {venue.title}

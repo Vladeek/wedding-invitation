@@ -5,11 +5,11 @@ export default function Gifts() {
   const { title, text } = weddingConfig.gifts;
 
   return (
-    <section className="py-16 md:py-24 px-8">
+    <section className="py-10 md:py-16 px-8">
       <div className="max-w-[1280px] mx-auto">
         <div className="grid lg:grid-cols-[1fr,488px] gap-8 lg:gap-12 items-center">
           <div className="text-center max-w-[650px] mx-auto lg:ml-[5%]">
-            <h2 className="font-body text-[clamp(24px,3vw,29px)] mb-6 md:mb-8">
+            <h2 className="font-body text-[clamp(24px,3vw,29px)] mb-4 md:mb-6">
               {title}
             </h2>
             <div className="space-y-1">
