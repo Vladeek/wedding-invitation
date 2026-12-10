@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: weddingConfig.meta.title,
     description: weddingConfig.meta.description,
-    images: [weddingConfig.meta.ogImagePath],
     locale: 'ru_RU',
     type: 'website',
   },
@@ -17,7 +16,6 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: weddingConfig.meta.title,
     description: weddingConfig.meta.description,
-    images: [weddingConfig.meta.ogImagePath],
   },
 };
 
