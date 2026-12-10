@@ -6,19 +6,19 @@ export default function Details() {
 
   return (
     <section className="py-24 px-8">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="font-display text-[clamp(80px,10vw,150px)] leading-none tracking-tight text-right mb-24">
+      <div className="max-w-[1280px] mx-auto">
+        <h2 className="font-display text-[clamp(80px,10vw,150px)] leading-[1.05] tracking-tight text-right pr-[2%] mb-24">
           {title}
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-16 mb-32">
-          <div className="text-center">
+        <div className="grid md:grid-cols-2 gap-16 mb-32 items-center">
+          <div className="text-center max-w-[550px] mx-auto">
             <h3 className="font-body-bold italic text-[clamp(18px,2vw,27px)] mb-8">
               {venue.title}
             </h3>
-            <div className="space-y-2">
+            <div className="space-y-1">
               {venue.lines.map((line, index) => (
-                <p key={index} className="font-body text-[clamp(18px,2vw,27px)]">
+                <p key={index} className="font-body text-[clamp(18px,2vw,27px)] leading-[1.5]">
                   {line}
                 </p>
               ))}
@@ -39,7 +39,7 @@ export default function Details() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div className="flex justify-center">
+          <div className="flex justify-center md:justify-start md:pl-[9%]">
             <div className="relative w-full max-w-[319px] aspect-[319/566]">
               <Image
                 src="/images/fabric-collage.png"
@@ -51,18 +51,18 @@ export default function Details() {
             </div>
           </div>
 
-          <div className="text-center space-y-6">
-            <div>
-              <p className="font-body-bold text-[clamp(18px,2vw,27px)] mb-1">
+          <div className="text-center max-w-[600px] mx-auto md:mr-0">
+            <div className="mb-6">
+              <p className="font-body-bold text-[clamp(18px,2vw,27px)] leading-[1.5]">
                 {dressCode.title}
               </p>
-              <p className="font-body-bold text-[clamp(18px,2vw,27px)]">
+              <p className="font-body-bold text-[clamp(18px,2vw,27px)] leading-[1.5]">
                 {dressCode.subtitle}
               </p>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-1">
               {dressCode.text.map((line, index) => (
-                <p key={index} className="font-body text-[clamp(18px,2vw,27px)]">
+                <p key={index} className="font-body text-[clamp(18px,2vw,27px)] leading-[1.5]">
                   {line}
                 </p>
               ))}

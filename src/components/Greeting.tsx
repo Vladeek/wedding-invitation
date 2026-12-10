@@ -4,18 +4,20 @@ export default function Greeting() {
   const { lines, boldLine } = weddingConfig.greeting;
 
   return (
-    <section className="py-24 px-8">
-      <div className="max-w-2xl mx-auto text-center">
-        {lines.map((line, index) => (
-          <p
-            key={index}
-            className={`text-[clamp(18px,2vw,27px)] leading-relaxed mb-4 ${
-              index === boldLine ? 'font-body-bold' : 'font-body'
-            }`}
-          >
-            {line}
-          </p>
-        ))}
+    <section className="py-32 px-8">
+      <div className="max-w-[1280px] mx-auto">
+        <div className="max-w-[600px] mx-auto text-center space-y-6">
+          {lines.map((line, index) => (
+            <p
+              key={index}
+              className={`text-[clamp(18px,2vw,27px)] leading-[1.5] ${
+                index === boldLine ? 'font-body-bold' : 'font-body'
+              }`}
+            >
+              {line}
+            </p>
+          ))}
+        </div>
       </div>
     </section>
   );
