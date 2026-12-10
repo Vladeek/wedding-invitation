@@ -45,7 +45,7 @@ export default function Gifts() {
   const { title, text } = weddingConfig.gifts;
 
   return (
-    <section className="pt-32 md:pt-[84px] pb-24 px-8">
+    <section className="pt-32 md:pt-[105px] pb-24 px-8">
       <div className="max-w-[1280px] mx-auto">
         <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-center">
           <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1 mb-8 lg:mb-0">

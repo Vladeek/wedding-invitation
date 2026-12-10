@@ -51,7 +51,7 @@ export default function Details() {
           {title}
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20 md:mb-[274px] items-center">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20 md:mb-[303px] items-center">
           <div className="text-center max-w-[550px] mx-auto">
             <h3 className="font-body-bold italic text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px] mb-6 md:mb-8">
               {venue.title}
