@@ -6,26 +6,26 @@ export default function Programme() {
   const [line1, line2] = title.split('\n');
 
   return (
-    <section className="py-10 md:py-16 px-8">
+    <section className="py-12 md:py-20 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(50px,10vw,150px)] leading-[1.05] tracking-tight mb-8 md:mb-16 text-left md:pl-[9%]">
+        <h2 className="font-display text-[clamp(70px,12vw,190px)] leading-[1.0] tracking-tight mb-12 md:mb-20 text-center">
           <span className="block">{line1}</span>
-          <span className="block md:ml-[10%]">{line2}</span>
+          <span className="block">{line2}</span>
         </h2>
 
         <div className="flex flex-col lg:flex-row lg:gap-12 items-start">
-          <div className="relative md:pl-[9%] lg:flex-1">
-            <div className="space-y-5 md:space-y-7">
+          <div className="relative pl-[6.25%] lg:flex-1">
+            <div className="space-y-10">
               {items.map((item, index) => (
                 <div key={index} className="relative">
                   {(index === 0 || index === 1 || index === 4) && (
-                    <div className="absolute -left-12 top-0 w-8 hidden lg:flex flex-col items-center text-[color:var(--c-quote)]">
-                      <div className="text-4xl leading-none">&ldquo;</div>
-                      <div className="w-0.5 h-24 bg-[color:var(--c-quote)] mt-1"></div>
+                    <div className="absolute -left-12 top-2 w-8 hidden lg:flex flex-col items-center text-[color:var(--c-quote)]">
+                      <div className="text-5xl leading-none font-serif">&ldquo;</div>
+                      <div className="w-[3px] h-24 bg-[color:var(--c-quote)] mt-1"></div>
                     </div>
                   )}
-                  <div className="text-center max-w-[696px]">
-                    <p className="font-body-italic text-[clamp(18px,2vw,27px)] leading-[1.5]">
+                  <div className="text-center max-w-[696px] mx-auto">
+                    <p className="font-body-italic text-[clamp(18px,2vw,28px)] leading-[1.5]">
                       <span className="font-body-bold not-italic">{item.time}</span>
                       {' | '}
                       {item.titleFr}

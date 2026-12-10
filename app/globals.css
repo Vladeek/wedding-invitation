@@ -33,7 +33,7 @@
 
 @layer components {
   .font-display {
-    font-family: var(--font-display), 'Forum', serif;
+    font-family: var(--font-display), 'Bellefair', serif;
     font-weight: 400;
   }
 

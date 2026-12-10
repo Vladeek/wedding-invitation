@@ -5,9 +5,9 @@ export default function Details() {
   const { title, venue, dressCode } = weddingConfig.details;
 
   return (
-    <section className="py-10 md:py-16 px-8">
+    <section className="py-12 md:py-20 px-8">
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(50px,10vw,150px)] leading-[1.05] tracking-tight text-left ml-16 mb-8 md:mb-14">
+        <h2 className="font-display text-[clamp(70px,12vw,190px)] leading-[1.0] tracking-tight text-center mb-12 md:mb-20">
           {title}
         </h2>
 
