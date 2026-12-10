@@ -6,17 +6,19 @@ export default function Gifts() {
 
   return (
     <section className="py-24 px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-[1fr,488px] gap-12 items-center">
-          <div className="text-center max-w-xl mx-auto space-y-4">
+      <div className="max-w-[1280px] mx-auto">
+        <div className="grid lg:grid-cols-[1fr,488px] gap-16 items-center">
+          <div className="text-center max-w-[650px] mx-auto lg:ml-[5%]">
             <h2 className="font-body text-[clamp(24px,3vw,29px)] mb-8">
               {title}
             </h2>
-            {text.map((line, index) => (
-              <p key={index} className="font-body text-[clamp(18px,2vw,27px)]">
-                {line}
-              </p>
-            ))}
+            <div className="space-y-1">
+              {text.map((line, index) => (
+                <p key={index} className="font-body text-[clamp(18px,2vw,27px)] leading-[1.5]">
+                  {line}
+                </p>
+              ))}
+            </div>
           </div>
 
           <div className="flex justify-center lg:justify-end">
