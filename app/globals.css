@@ -11,7 +11,11 @@
     --c-beige: #e1dbcb;
     --c-quote: #aaaaaa;
     --c-footer-text: #938c79;
-    /* Body copy uses the warm dark grey for softer contrast on white / light grey */
+    /* Warm ivory page ground (blend of light grey + beige) */
+    --c-ivory: #f7f4ee;
+    --c-section-alt: #eeeeeb;
+    --c-card-fill: color-mix(in srgb, var(--c-white) 70%, var(--c-ivory));
+    /* Body copy uses the warm dark grey for softer contrast */
     --c-body-text: var(--c-dark-grey);
   }
 
@@ -24,7 +28,13 @@
   }
 
   body {
-    background: var(--c-white);
+    background-color: var(--c-ivory);
+    /* Soft paper / watercolor wash — CSS only, no image assets */
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% 0%, color-mix(in srgb, var(--c-beige) 35%, transparent), transparent 55%),
+      radial-gradient(ellipse 70% 45% at 90% 15%, color-mix(in srgb, var(--c-olive) 8%, transparent), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, color-mix(in srgb, var(--c-beige) 28%, transparent), transparent 55%);
+    background-attachment: fixed;
     color: var(--c-dark-grey);
     font-family: var(--font-body), 'EB Garamond', serif;
     font-weight: 400;
