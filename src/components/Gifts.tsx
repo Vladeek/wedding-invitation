@@ -1,6 +1,8 @@
 import { weddingConfig } from '@/content/wedding';
 import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
+import HeadingOrnament from '@/components/HeadingOrnament';
+import CornerAccent from '@/components/CornerAccent';
 
 function ParagraphBlock({ lines }: { lines: string[] }) {
   const paragraphs: string[][] = [];
@@ -46,13 +48,15 @@ export default function Gifts() {
   const { title, text } = weddingConfig.gifts;
 
   return (
-    <section className="pt-32 md:pt-[105px] pb-24 px-8">
-      <div className="max-w-[1280px] mx-auto">
+    <section className="relative overflow-hidden bg-[color:var(--c-ivory)] pt-32 md:pt-[105px] pb-24 px-8">
+      <CornerAccent position="bottom-right" />
+      <div className="max-w-[1280px] mx-auto relative">
         <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-center">
           <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1 mb-8 lg:mb-0">
-            <h2 className="font-body text-[clamp(24px,3vw,29px)] md:text-[26px] leading-[1.35] md:leading-[33px] mb-6 md:mb-8">
+            <h2 className="font-body text-[clamp(24px,3vw,29px)] md:text-[26px] leading-[1.35] md:leading-[33px] text-[color:var(--c-olive)]">
               {title}
             </h2>
+            <HeadingOrnament className="mt-4 mb-6 md:mb-8" />
             <ParagraphBlock lines={text} />
           </div>
 

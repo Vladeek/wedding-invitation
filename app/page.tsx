@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <main className="bg-white">
+    <main className="bg-[color:var(--c-ivory)] overflow-x-hidden pb-0 mb-0">
       <Hero />
       <Greeting />
       <Programme />
