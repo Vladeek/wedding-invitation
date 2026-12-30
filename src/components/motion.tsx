@@ -6,11 +6,7 @@ import {
   useReducedMotion,
   type HTMLMotionProps,
 } from 'motion/react';
-import {
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react';
+import { type ReactNode } from 'react';
 
 export const revealEase = [0.22, 1, 0.36, 1] as const;
 
@@ -54,14 +50,6 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }
 
-function useMotionReady() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    setReady(true);
-  }, []);
-  return ready;
-}
-
 type CommonProps = {
   children?: ReactNode;
   className?: string;
@@ -84,7 +72,6 @@ export function Reveal({
   onMount = false,
   ...rest
 }: RevealProps) {
-  const ready = useMotionReady();
   const preset = typeMap[type];
   const Comp = motionTags[as] as typeof motion.div;
 
@@ -92,8 +79,8 @@ export function Reveal({
     return (
       <Comp
         className={className}
-        initial={ready ? preset.hidden : false}
-        animate={ready ? preset.visible : undefined}
+        initial={preset.hidden}
+        animate={preset.visible}
         transition={{ duration: preset.duration, ease: revealEase, delay }}
         {...(rest as HTMLMotionProps<'div'>)}
       >
@@ -105,7 +92,7 @@ export function Reveal({
   return (
     <Comp
       className={className}
-      initial={ready ? preset.hidden : false}
+      initial={preset.hidden}
       whileInView={preset.visible}
       viewport={revealViewport}
       transition={{ duration: preset.duration, ease: revealEase, delay }}
@@ -130,7 +117,6 @@ export function Stagger({
   stagger = 0.09,
   ...rest
 }: StaggerProps) {
-  const ready = useMotionReady();
   const Comp = motionTags[as] as typeof motion.div;
   const variants = {
     hidden: {},
@@ -146,8 +132,8 @@ export function Stagger({
       <Comp
         className={className}
         variants={variants}
-        initial={ready ? 'hidden' : false}
-        animate={ready ? 'visible' : undefined}
+        initial="hidden"
+        animate="visible"
         {...(rest as HTMLMotionProps<'div'>)}
       >
         {children}
@@ -159,7 +145,7 @@ export function Stagger({
     <Comp
       className={className}
       variants={variants}
-      initial={ready ? 'hidden' : false}
+      initial="hidden"
       whileInView="visible"
       viewport={revealViewport}
       {...(rest as HTMLMotionProps<'div'>)}
