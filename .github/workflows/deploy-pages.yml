@@ -11,13 +11,11 @@ on:
         required: false
         default: 'production'
 
-# Права для деплоя на GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Одна задача в один момент времени
 concurrency:
   group: "pages"
   cancel-in-progress: false

@@ -1,4 +1,3 @@
-/** Soft watercolor-like leaf accent for section corners. */
 export default function CornerAccent({
   position = 'bottom-left',
   className = '',
