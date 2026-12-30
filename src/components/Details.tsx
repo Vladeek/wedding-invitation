@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { weddingConfig } from '@/content/wedding';
 import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
@@ -29,7 +29,7 @@ function ParagraphBlock({ lines }: { lines: string[] }) {
   if (current.length) paragraphs.push(current);
 
   return (
-    <div>
+    <div data-reveal>
       {paragraphs.map((para, pIndex) => (
         <p
           key={pIndex}
@@ -121,13 +121,19 @@ function InfoCard({
   label,
   children,
   icon,
+  delayMs = 0,
 }: {
   label: string;
   children: ReactNode;
   icon: ReactNode;
+  delayMs?: number;
 }) {
   return (
-    <div className="flex flex-col items-center text-center gap-4 p-6 md:p-7 w-full border border-[color:var(--c-beige)] bg-[color:var(--c-card-fill)] rounded-sm">
+    <div
+      className="flex flex-col items-center text-center gap-4 p-6 md:p-7 w-full border border-[color:var(--c-beige)] bg-[color:var(--c-card-fill)] rounded-sm"
+      data-reveal
+      style={{ '--reveal-delay': `${delayMs}ms` } as CSSProperties}
+    >
       <span className="flex size-12 md:size-14 shrink-0 items-center justify-center rounded-full border border-[color:var(--c-olive)]/25 bg-[color:var(--c-olive)]/10 text-[color:var(--c-olive)]">
         {icon}
       </span>
@@ -152,23 +158,26 @@ export default function Details() {
       <CornerAccent position="top-right" />
       <div className="max-w-[1280px] mx-auto relative">
         <div className="mb-10 md:mb-14">
-          <h2 className="font-display text-[clamp(42px,11vw,140px)] md:text-[140px] leading-none tracking-tight text-center md:text-right text-[color:var(--c-olive)]">
+          <h2
+            className="font-display text-[clamp(42px,11vw,140px)] md:text-[140px] leading-none tracking-tight text-center md:text-right text-[color:var(--c-olive)]"
+            data-reveal
+          >
             {title}
           </h2>
-          <HeadingOrnament className="mt-4 md:mt-6 md:justify-end md:pr-[8%]" />
+          <HeadingOrnament className="mt-4 md:mt-6 md:justify-end md:pr-[8%]" style={{ '--reveal-delay': '160ms' } as CSSProperties} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-16 md:mb-24">
-          <InfoCard label="Дата" icon={<CalendarIcon />}>
+          <InfoCard label="Дата" icon={<CalendarIcon />} delayMs={0}>
             <p className="font-body-bold">{weddingConfig.date.display}</p>
           </InfoCard>
-          <InfoCard label="Место" icon={<MapPinIcon />}>
+          <InfoCard label="Место" icon={<MapPinIcon />} delayMs={100}>
             <p className="font-body-bold">Экоусадьба «Малиновка»</p>
             <p className="font-body text-[15px] md:text-[17px] mt-1 opacity-90">
               д. Малиновка, Логойский район
             </p>
           </InfoCard>
-          <InfoCard label="Время" icon={<ClockIcon />}>
+          <InfoCard label="Время" icon={<ClockIcon />} delayMs={200}>
             <p className="font-body-bold">
               Начало торжества
               <br />
@@ -179,14 +188,17 @@ export default function Details() {
 
         <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20 md:mb-[120px] items-center">
           <div className="text-center max-w-[550px] mx-auto">
-            <h3 className="font-body-bold italic text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px] mb-6 md:mb-8">
+            <h3
+              className="font-body-bold italic text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px] mb-6 md:mb-8"
+              data-reveal
+            >
               {venue.title}
             </h3>
             <ParagraphBlock lines={venue.lines} />
           </div>
 
           <div className="flex justify-center items-center">
-            <div className="relative w-full max-w-[260px] md:max-w-[402px] aspect-[402/289]">
+            <div className="relative w-full max-w-[260px] md:max-w-[402px] aspect-[402/289] overflow-hidden" data-reveal="image">
               <Image
                 src={withBasePath('/images/malinovka-logo.png')}
                 alt="Malinovka Event Hall"
@@ -200,7 +212,7 @@ export default function Details() {
 
         <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
           <div className="flex w-full md:w-auto justify-center md:justify-start md:pl-[9%] order-2 md:order-1 md:flex-shrink-0">
-            <div className="relative w-full max-w-[326px] md:w-[319px] md:max-w-[319px] aspect-[319/566]">
+            <div className="relative w-full max-w-[326px] md:w-[319px] md:max-w-[319px] aspect-[319/566] overflow-hidden" data-reveal="image">
               <Image
                 src={withBasePath('/images/fabric-collage.png')}
                 alt="Dress code colors"
@@ -212,7 +224,7 @@ export default function Details() {
           </div>
 
           <div className="text-center w-full max-w-[650px] md:max-w-[640px] mx-auto md:mx-0 md:flex-1 order-1 md:order-2">
-            <div className="mb-4 md:mb-6">
+            <div className="mb-4 md:mb-6" data-reveal>
               <p className="font-body-bold text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px]">
                 {dressCode.title}
               </p>
@@ -233,6 +245,8 @@ export default function Details() {
                       ? 'border border-[color:var(--c-dark-grey)]'
                       : ''
                   }`}
+                  data-reveal="pop"
+                  style={{ '--reveal-delay': `${index * 90}ms` } as CSSProperties}
                 />
               ))}
             </div>

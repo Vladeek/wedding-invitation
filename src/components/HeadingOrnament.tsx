@@ -1,12 +1,18 @@
+import type { CSSProperties } from 'react';
+
 export default function HeadingOrnament({
   className = '',
+  style,
 }: {
   className?: string;
+  style?: CSSProperties;
 }) {
   return (
     <div
       className={`flex items-center justify-center gap-3 md:gap-4 ${className}`}
       aria-hidden="true"
+      data-reveal="ornament"
+      style={style}
     >
       <span className="hidden h-px w-12 md:w-16 bg-gradient-to-r from-transparent to-[color:var(--c-olive)]/50 sm:block" />
       <svg

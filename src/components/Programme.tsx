@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { weddingConfig } from '@/content/wedding';
 import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
@@ -13,11 +14,14 @@ export default function Programme() {
       <CornerAccent position="bottom-left" />
       <div className="max-w-[1280px] mx-auto relative">
         <div className="mb-[12.5px] md:mb-[72px]">
-          <h2 className="font-display text-[clamp(36px,9.5vw,145px)] md:text-[145px] leading-[0.85] tracking-tight text-center text-[color:var(--c-olive)]">
+          <h2
+            className="font-display text-[clamp(36px,9.5vw,145px)] md:text-[145px] leading-[0.85] tracking-tight text-center text-[color:var(--c-olive)]"
+            data-reveal
+          >
             <span className="block">{line1}</span>
             <span className="block">{line2}</span>
           </h2>
-          <HeadingOrnament className="mt-4 md:mt-6" />
+          <HeadingOrnament className="mt-4 md:mt-6" style={{ '--reveal-delay': '160ms' } as CSSProperties} />
         </div>
 
         <div className="flex flex-col lg:flex-row lg:gap-12 items-start">
@@ -29,6 +33,8 @@ export default function Programme() {
                   <li
                     key={index}
                     className="grid grid-cols-[4.75rem_12px_minmax(0,1fr)] sm:grid-cols-[6.75rem_12px_minmax(0,1fr)] gap-x-3 sm:gap-x-5"
+                    data-reveal
+                    style={{ '--reveal-delay': `${index * 90}ms` } as CSSProperties}
                   >
                     <div
                       className={`font-body-bold text-right text-[15px] sm:text-[16px] md:text-[20px] leading-[1.35] text-[color:var(--c-olive)] tabular-nums whitespace-nowrap ${
@@ -60,7 +66,7 @@ export default function Programme() {
           </div>
 
           <div className="mt-10 lg:mt-0 w-full min-w-0 lg:w-auto lg:flex-shrink-0">
-            <div className="relative w-full aspect-[416/626] lg:w-[416px] lg:h-[626px] lg:aspect-auto">
+            <div className="relative w-full aspect-[416/626] lg:w-[416px] lg:h-[626px] lg:aspect-auto overflow-hidden" data-reveal="image">
               <Image
                 src={withBasePath('/images/programme-photo.png')}
                 alt="Table setting"
