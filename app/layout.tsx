@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { fontsClassName } from "@/lib/fonts";
 import { weddingConfig } from "@/content/wedding";
+import { MotionProvider } from "@/components/motion";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,7 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className={fontsClassName}>
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
