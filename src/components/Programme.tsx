@@ -9,7 +9,7 @@ export default function Programme() {
   const [line1, line2] = title.split('\n');
 
   return (
-    <section className="relative overflow-x-clip bg-[color:var(--c-ivory)] pt-[103px] pb-0 px-8">
+    <section className="relative overflow-hidden bg-[color:var(--c-ivory)] pt-[103px] pb-0 px-8">
       <CornerAccent position="bottom-left" />
       <div className="max-w-[1280px] mx-auto relative">
         <div className="mb-[12.5px] md:mb-[72px]">
@@ -50,17 +50,7 @@ export default function Programme() {
                         {item.titleFr}
                       </p>
                       <p className="font-body-italic text-[16px] md:text-[22px] leading-[1.4] mt-1">
-                        {item.descriptionRu.split('\n').map((line, i) => (
-                          <span key={i}>
-                            {line}
-                            {i < item.descriptionRu.split('\n').length - 1 && (
-                              <>
-                                <br className="hidden md:inline" />
-                                <span className="md:hidden"> </span>
-                              </>
-                            )}
-                          </span>
-                        ))}
+                        {item.descriptionRu.replace(/\n+/g, ' ').replace(/[ \t]{2,}/g, ' ').trim()}
                       </p>
                     </div>
                   </li>

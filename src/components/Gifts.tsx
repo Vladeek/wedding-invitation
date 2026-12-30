@@ -48,7 +48,7 @@ export default function Gifts() {
   const { title, text } = weddingConfig.gifts;
 
   return (
-    <section className="relative overflow-x-clip bg-[color:var(--c-ivory)] pt-32 md:pt-[105px] pb-24 px-8">
+    <section className="relative overflow-hidden bg-[color:var(--c-ivory)] pt-32 md:pt-[105px] pb-24 px-8">
       <CornerAccent position="bottom-right" />
       <div className="max-w-[1280px] mx-auto relative">
         <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-center">

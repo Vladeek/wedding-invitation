@@ -27,6 +27,12 @@
     scroll-behavior: smooth;
   }
 
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
   body {
     background-color: var(--c-ivory);
     /* Soft paper / watercolor wash — CSS only, no image assets */

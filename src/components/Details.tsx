@@ -148,7 +148,7 @@ export default function Details() {
   const startTime = weddingConfig.programme.items[0]?.time ?? '14:00';
 
   return (
-    <section className="relative overflow-x-clip bg-[color:var(--c-section-alt)] pt-16 md:pt-20 pb-24 px-8">
+    <section className="relative overflow-hidden bg-[color:var(--c-section-alt)] pt-16 md:pt-20 pb-24 px-8">
       <CornerAccent position="top-right" />
       <div className="max-w-[1280px] mx-auto relative">
         <div className="mb-10 md:mb-14">

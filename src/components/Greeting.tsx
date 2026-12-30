@@ -5,8 +5,8 @@ export default function Greeting() {
   const { lines } = weddingConfig.greeting;
 
   return (
-    <section className="relative overflow-x-clip bg-[color:var(--c-section-alt)] pt-[102px] pb-16 md:pb-20 px-8">
-      <CornerAccent position="top-left" className="opacity-[0.1]" />
+    <section className="relative overflow-hidden bg-[color:var(--c-section-alt)] pt-[102px] pb-16 md:pb-20 px-8">
+      <CornerAccent position="top-left" />
       <div className="max-w-[1280px] mx-auto relative">
         <div className="max-w-[680px] mx-auto text-center">
           <p className="text-[18px] md:text-[28px] leading-[1.35] md:leading-[37px] font-body mb-6 md:mb-[31px]">

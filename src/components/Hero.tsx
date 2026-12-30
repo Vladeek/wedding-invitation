@@ -4,8 +4,8 @@ import CornerAccent from '@/components/CornerAccent';
 
 export default function Hero() {
   return (
-    <section className="relative overflow-x-clip px-8 bg-[color:var(--c-ivory)]">
-      <CornerAccent position="top-right" className="opacity-[0.14]" />
+    <section className="relative overflow-hidden px-8 bg-[color:var(--c-ivory)]">
+      <CornerAccent position="top-right" />
       <div className="h-[311px] hidden md:block"></div>
       <div className="h-16 md:hidden"></div>
       <div className="max-w-[1280px] mx-auto relative">
