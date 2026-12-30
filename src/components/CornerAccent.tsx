@@ -1,3 +1,5 @@
+import { LeafSway } from '@/components/motion';
+
 export default function CornerAccent({
   position = 'bottom-left',
   className = '',
@@ -15,8 +17,8 @@ export default function CornerAccent({
   const flip = position === 'top-right' || position === 'bottom-right';
 
   return (
-    <span
-      className={`pointer-events-none absolute ${positionClass} leaf-sway ${className}`}
+    <LeafSway
+      className={`pointer-events-none absolute ${positionClass} ${className}`}
       aria-hidden="true"
     >
       <svg
@@ -39,6 +41,6 @@ export default function CornerAccent({
         <ellipse cx="58" cy="118" rx="8" ry="13" transform="rotate(-58 58 118)" fill="currentColor" opacity="0.45" />
         <ellipse cx="78" cy="98" rx="8" ry="12" transform="rotate(-48 78 98)" fill="currentColor" opacity="0.38" />
       </svg>
-    </span>
+    </LeafSway>
   );
 }

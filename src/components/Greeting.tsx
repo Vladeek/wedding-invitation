@@ -1,6 +1,6 @@
-import type { CSSProperties } from 'react';
 import { weddingConfig } from '@/content/wedding';
 import CornerAccent from '@/components/CornerAccent';
+import { Reveal } from '@/components/motion';
 
 export default function Greeting() {
   const { lines } = weddingConfig.greeting;
@@ -10,24 +10,23 @@ export default function Greeting() {
       <CornerAccent position="top-left" />
       <div className="max-w-[1280px] mx-auto relative">
         <div className="max-w-[680px] mx-auto text-center">
-          <p
+          <Reveal
+            as="p"
             className="text-[18px] md:text-[28px] leading-[1.35] md:leading-[37px] font-body mb-6 md:mb-[31px]"
-            data-reveal
-            style={{ '--reveal-delay': '0ms' } as CSSProperties}
           >
             {lines[0]}
-          </p>
-          <p
+          </Reveal>
+          <Reveal
+            as="p"
+            delay={0.1}
             className="text-[18px] md:text-[28px] leading-[1.35] md:leading-[37px] font-body-bold mb-6 md:mb-[31px]"
-            data-reveal
-            style={{ '--reveal-delay': '100ms' } as CSSProperties}
           >
             {lines[1]}
-          </p>
-          <p
+          </Reveal>
+          <Reveal
+            as="p"
+            delay={0.2}
             className="text-[18px] md:text-[28px] leading-[1.35] md:leading-[37px] font-body"
-            data-reveal
-            style={{ '--reveal-delay': '200ms' } as CSSProperties}
           >
             {lines[2]}
             <br className="hidden md:inline" />
@@ -36,7 +35,7 @@ export default function Greeting() {
             <br className="hidden md:inline" />
             <span className="md:hidden"> </span>
             {lines[4]}
-          </p>
+          </Reveal>
         </div>
       </div>
     </section>

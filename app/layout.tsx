@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { fontsClassName } from "@/lib/fonts";
 import { weddingConfig } from "@/content/wedding";
-import RevealObserver from "@/components/RevealObserver";
+import { MotionProvider } from "@/components/motion";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -27,17 +26,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={fontsClassName} suppressHydrationWarning>
+    <html lang="ru" className={fontsClassName}>
       <body>
-        <Script
-          id="enable-js-reveal"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `if('IntersectionObserver'in window)document.documentElement.classList.add('js-reveal');`,
-          }}
-        />
-        {children}
-        <RevealObserver />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

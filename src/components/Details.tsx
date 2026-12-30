@@ -1,9 +1,10 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { weddingConfig } from '@/content/wedding';
 import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
 import HeadingOrnament from '@/components/HeadingOrnament';
 import CornerAccent from '@/components/CornerAccent';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion';
 
 const dressCodePalette = [
   { bg: 'bg-[color:var(--c-dark-grey)]', stroke: false },
@@ -29,7 +30,7 @@ function ParagraphBlock({ lines }: { lines: string[] }) {
   if (current.length) paragraphs.push(current);
 
   return (
-    <div data-reveal>
+    <Reveal>
       {paragraphs.map((para, pIndex) => (
         <p
           key={pIndex}
@@ -48,7 +49,7 @@ function ParagraphBlock({ lines }: { lines: string[] }) {
           ))}
         </p>
       ))}
-    </div>
+    </Reveal>
   );
 }
 
@@ -121,19 +122,13 @@ function InfoCard({
   label,
   children,
   icon,
-  delayMs = 0,
 }: {
   label: string;
   children: ReactNode;
   icon: ReactNode;
-  delayMs?: number;
 }) {
   return (
-    <div
-      className="flex flex-col items-center text-center gap-4 p-6 md:p-7 w-full border border-[color:var(--c-beige)] bg-[color:var(--c-card-fill)] rounded-sm"
-      data-reveal
-      style={{ '--reveal-delay': `${delayMs}ms` } as CSSProperties}
-    >
+    <StaggerItem className="flex flex-col items-center text-center gap-4 p-6 md:p-7 w-full border border-[color:var(--c-beige)] bg-[color:var(--c-card-fill)] rounded-sm">
       <span className="flex size-12 md:size-14 shrink-0 items-center justify-center rounded-full border border-[color:var(--c-olive)]/25 bg-[color:var(--c-olive)]/10 text-[color:var(--c-olive)]">
         {icon}
       </span>
@@ -145,7 +140,7 @@ function InfoCard({
           {children}
         </div>
       </div>
-    </div>
+    </StaggerItem>
   );
 }
 
@@ -158,47 +153,50 @@ export default function Details() {
       <CornerAccent position="top-right" />
       <div className="max-w-[1280px] mx-auto relative">
         <div className="mb-10 md:mb-14">
-          <h2
+          <Reveal
+            as="h2"
             className="font-display text-[clamp(42px,11vw,140px)] md:text-[140px] leading-none tracking-tight text-center md:text-right text-[color:var(--c-olive)]"
-            data-reveal
           >
             {title}
-          </h2>
-          <HeadingOrnament className="mt-4 md:mt-6 md:justify-end md:pr-[8%]" style={{ '--reveal-delay': '160ms' } as CSSProperties} />
+          </Reveal>
+          <HeadingOrnament className="mt-4 md:mt-6 md:justify-end md:pr-[8%]" delay={0.16} />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-16 md:mb-24">
-          <InfoCard label="Дата" icon={<CalendarIcon />} delayMs={0}>
+        <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-16 md:mb-24" stagger={0.1}>
+          <InfoCard label="Дата" icon={<CalendarIcon />}>
             <p className="font-body-bold">{weddingConfig.date.display}</p>
           </InfoCard>
-          <InfoCard label="Место" icon={<MapPinIcon />} delayMs={100}>
+          <InfoCard label="Место" icon={<MapPinIcon />}>
             <p className="font-body-bold">Экоусадьба «Малиновка»</p>
             <p className="font-body text-[15px] md:text-[17px] mt-1 opacity-90">
               д. Малиновка, Логойский район
             </p>
           </InfoCard>
-          <InfoCard label="Время" icon={<ClockIcon />} delayMs={200}>
+          <InfoCard label="Время" icon={<ClockIcon />}>
             <p className="font-body-bold">
               Начало торжества
               <br />
               {startTime}
             </p>
           </InfoCard>
-        </div>
+        </Stagger>
 
         <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-20 md:mb-[120px] items-center">
           <div className="text-center max-w-[550px] mx-auto">
-            <h3
+            <Reveal
+              as="h3"
               className="font-body-bold italic text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px] mb-6 md:mb-8"
-              data-reveal
             >
               {venue.title}
-            </h3>
+            </Reveal>
             <ParagraphBlock lines={venue.lines} />
           </div>
 
           <div className="flex justify-center items-center">
-            <div className="relative w-full max-w-[260px] md:max-w-[402px] aspect-[402/289] overflow-hidden" data-reveal="image">
+            <Reveal
+              type="image"
+              className="relative w-full max-w-[260px] md:max-w-[402px] aspect-[402/289] overflow-hidden"
+            >
               <Image
                 src={withBasePath('/images/malinovka-logo.png')}
                 alt="Malinovka Event Hall"
@@ -206,13 +204,16 @@ export default function Details() {
                 sizes="(max-width: 768px) 260px, 402px"
                 className="object-contain"
               />
-            </div>
+            </Reveal>
           </div>
         </div>
 
         <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
           <div className="flex w-full md:w-auto justify-center md:justify-start md:pl-[9%] order-2 md:order-1 md:flex-shrink-0">
-            <div className="relative w-full max-w-[326px] md:w-[319px] md:max-w-[319px] aspect-[319/566] overflow-hidden" data-reveal="image">
+            <Reveal
+              type="image"
+              className="relative w-full max-w-[326px] md:w-[319px] md:max-w-[319px] aspect-[319/566] overflow-hidden"
+            >
               <Image
                 src={withBasePath('/images/fabric-collage.png')}
                 alt="Dress code colors"
@@ -220,36 +221,36 @@ export default function Details() {
                 sizes="(max-width: 768px) 326px, 319px"
                 className="object-contain"
               />
-            </div>
+            </Reveal>
           </div>
 
           <div className="text-center w-full max-w-[650px] md:max-w-[640px] mx-auto md:mx-0 md:flex-1 order-1 md:order-2">
-            <div className="mb-4 md:mb-6" data-reveal>
+            <Reveal className="mb-4 md:mb-6">
               <p className="font-body-bold text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px]">
                 {dressCode.title}
               </p>
               <p className="font-body-bold text-[18px] md:text-[27px] leading-[1.35] md:leading-[34px]">
                 {dressCode.subtitle}
               </p>
-            </div>
+            </Reveal>
             <ParagraphBlock lines={dressCode.text} />
-            <div
+            <Stagger
               className="mt-6 md:mt-8 flex justify-center items-center gap-3 md:gap-4"
               aria-label="Dress code palette"
             >
               {dressCodePalette.map((swatch, index) => (
-                <span
+                <StaggerItem
                   key={index}
+                  as="span"
+                  type="pop"
                   className={`inline-block size-7 md:size-10 shrink-0 rounded-full ${swatch.bg} ${
                     swatch.stroke
                       ? 'border border-[color:var(--c-dark-grey)]'
                       : ''
                   }`}
-                  data-reveal="pop"
-                  style={{ '--reveal-delay': `${index * 90}ms` } as CSSProperties}
                 />
               ))}
-            </div>
+            </Stagger>
           </div>
         </div>
       </div>

@@ -1,18 +1,21 @@
-import type { CSSProperties } from 'react';
+import { Reveal } from '@/components/motion';
 
 export default function HeadingOrnament({
   className = '',
-  style,
+  delay = 0,
+  onMount = false,
 }: {
   className?: string;
-  style?: CSSProperties;
+  delay?: number;
+  onMount?: boolean;
 }) {
   return (
-    <div
+    <Reveal
+      type="ornament"
+      delay={delay}
+      onMount={onMount}
       className={`flex items-center justify-center gap-3 md:gap-4 ${className}`}
       aria-hidden="true"
-      data-reveal="ornament"
-      style={style}
     >
       <span className="hidden h-px w-12 md:w-16 bg-gradient-to-r from-transparent to-[color:var(--c-olive)]/50 sm:block" />
       <svg
@@ -36,6 +39,6 @@ export default function HeadingOrnament({
         <circle cx="50" cy="14" r="1.6" fill="currentColor" />
       </svg>
       <span className="hidden h-px w-12 md:w-16 bg-gradient-to-l from-transparent to-[color:var(--c-olive)]/50 sm:block" />
-    </div>
+    </Reveal>
   );
 }

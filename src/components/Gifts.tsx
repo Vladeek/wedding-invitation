@@ -1,9 +1,9 @@
-import type { CSSProperties } from 'react';
 import { weddingConfig } from '@/content/wedding';
 import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
 import HeadingOrnament from '@/components/HeadingOrnament';
 import CornerAccent from '@/components/CornerAccent';
+import { Reveal } from '@/components/motion';
 
 function ParagraphBlock({ lines }: { lines: string[] }) {
   const paragraphs: string[][] = [];
@@ -22,7 +22,7 @@ function ParagraphBlock({ lines }: { lines: string[] }) {
   if (current.length) paragraphs.push(current);
 
   return (
-    <div data-reveal style={{ '--reveal-delay': '120ms' } as CSSProperties}>
+    <Reveal delay={0.12}>
       {paragraphs.map((para, pIndex) => (
         <p
           key={pIndex}
@@ -41,7 +41,7 @@ function ParagraphBlock({ lines }: { lines: string[] }) {
           ))}
         </p>
       ))}
-    </div>
+    </Reveal>
   );
 }
 
@@ -54,18 +54,21 @@ export default function Gifts() {
       <div className="max-w-[1280px] mx-auto relative">
         <div className="flex flex-col lg:flex-row lg:gap-12 lg:items-center">
           <div className="text-center max-w-[650px] mx-auto lg:ml-[5%] lg:flex-1 mb-8 lg:mb-0">
-            <h2
+            <Reveal
+              as="h2"
               className="font-body text-[clamp(24px,3vw,29px)] md:text-[26px] leading-[1.35] md:leading-[33px] text-[color:var(--c-olive)]"
-              data-reveal
             >
               {title}
-            </h2>
-            <HeadingOrnament className="mt-4 mb-6 md:mb-8" style={{ '--reveal-delay': '100ms' } as CSSProperties} />
+            </Reveal>
+            <HeadingOrnament className="mt-4 mb-6 md:mb-8" delay={0.1} />
             <ParagraphBlock lines={text} />
           </div>
 
           <div className="lg:flex-shrink-0 w-full max-w-full lg:w-[488px]">
-            <div className="relative w-full aspect-[488/650] lg:w-[488px] lg:h-[650px] overflow-hidden" data-reveal="image">
+            <Reveal
+              type="image"
+              className="relative w-full aspect-[488/650] lg:w-[488px] lg:h-[650px] overflow-hidden"
+            >
               <Image
                 src={withBasePath('/images/lilies.png')}
                 alt="White lilies"
@@ -73,7 +76,7 @@ export default function Gifts() {
                 sizes="(max-width: 1024px) 100vw, 488px"
                 className="object-cover"
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
