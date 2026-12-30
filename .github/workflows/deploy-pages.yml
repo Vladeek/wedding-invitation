@@ -1,10 +1,9 @@
 name: Deploy to GitHub Pages
 
-# ВАЖНО: Этот workflow настроен на РУЧНОЙ запуск (workflow_dispatch)
-# Автоматический деплой отключен для безопасности
-# Запустить: Actions → Deploy to GitHub Pages → Run workflow
-
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       environment:
@@ -34,14 +33,19 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'npm'
+      
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
       
       - name: Install dependencies
         run: npm ci
       
       - name: Build Next.js site
         run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /wedding-invitation
       
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

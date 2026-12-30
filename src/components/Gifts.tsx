@@ -1,4 +1,5 @@
 import { weddingConfig } from '@/content/wedding';
+import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
 
 function ParagraphBlock({ lines }: { lines: string[] }) {
@@ -58,7 +59,7 @@ export default function Gifts() {
           <div className="lg:flex-shrink-0 w-full max-w-full lg:w-[488px]">
             <div className="relative w-full aspect-[488/650] lg:w-[488px] lg:h-[650px]">
               <Image
-                src="/images/lilies.png"
+                src={withBasePath('/images/lilies.png')}
                 alt="White lilies"
                 fill
                 sizes="(max-width: 1024px) 100vw, 488px"

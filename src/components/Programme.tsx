@@ -1,4 +1,5 @@
 import { weddingConfig } from '@/content/wedding';
+import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
 
 export default function Programme() {
@@ -61,7 +62,7 @@ export default function Programme() {
           <div className="mt-8 lg:mt-0 w-full min-w-0 lg:w-auto lg:flex-shrink-0">
             <div className="relative w-full aspect-[416/626] lg:w-[416px] lg:h-[626px] lg:aspect-auto">
               <Image
-                src="/images/programme-photo.png"
+                src={withBasePath('/images/programme-photo.png')}
                 alt="Table setting"
                 fill
                 sizes="(max-width: 1024px) 100vw, 416px"

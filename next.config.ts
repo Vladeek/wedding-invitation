@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
-  output: 'export',
+  output: "export",
+  basePath,
+  assetPrefix: basePath || undefined,
   images: {
     unoptimized: true,
   },
@@ -12,6 +16,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
   },
 };
 

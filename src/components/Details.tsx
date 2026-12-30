@@ -1,4 +1,5 @@
 import { weddingConfig } from '@/content/wedding';
+import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
 
 function ParagraphBlock({ lines }: { lines: string[] }) {
@@ -62,7 +63,7 @@ export default function Details() {
           <div className="flex justify-center items-center">
             <div className="relative w-full max-w-[260px] md:max-w-[402px] aspect-[402/289]">
               <Image
-                src="/images/malinovka-logo.png"
+                src={withBasePath('/images/malinovka-logo.png')}
                 alt="Malinovka Event Hall"
                 fill
                 sizes="(max-width: 768px) 260px, 402px"
@@ -76,7 +77,7 @@ export default function Details() {
           <div className="flex w-full md:w-auto justify-center md:justify-start md:pl-[9%] order-2 md:order-1 md:flex-shrink-0">
             <div className="relative w-full max-w-[326px] md:w-[319px] md:max-w-[319px] aspect-[319/566]">
               <Image
-                src="/images/fabric-collage.png"
+                src={withBasePath('/images/fabric-collage.png')}
                 alt="Dress code colors"
                 fill
                 sizes="(max-width: 768px) 326px, 319px"
