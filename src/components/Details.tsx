@@ -1,6 +1,14 @@
 import { weddingConfig } from '@/content/wedding';
 import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
+import SectionDivider from '@/components/SectionDivider';
+
+const dressCodePalette = [
+  { bg: 'bg-[color:var(--c-dark-grey)]', stroke: false },
+  { bg: 'bg-[color:var(--c-olive)]', stroke: false },
+  { bg: 'bg-[color:var(--c-light-grey)]', stroke: true },
+  { bg: 'bg-[color:var(--c-beige)]', stroke: true },
+] as const;
 
 function ParagraphBlock({ lines }: { lines: string[] }) {
   const paragraphs: string[][] = [];
@@ -46,9 +54,10 @@ export default function Details() {
   const { title, venue, dressCode } = weddingConfig.details;
 
   return (
-    <section className="pt-12 md:pt-[34px] pb-24 px-8">
+    <section className="relative pt-12 md:pt-[34px] pb-24 px-8">
+      <SectionDivider className="top-4 md:top-3.5" />
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(42px,11vw,140px)] md:text-[140px] leading-none tracking-tight text-center md:text-right mb-8 md:mb-[68px]">
+        <h2 className="font-display text-[clamp(42px,11vw,140px)] md:text-[140px] leading-none tracking-tight text-center md:text-right mb-8 md:mb-[68px] text-[color:var(--c-olive)]">
           {title}
         </h2>
 
@@ -96,6 +105,21 @@ export default function Details() {
               </p>
             </div>
             <ParagraphBlock lines={dressCode.text} />
+            <div
+              className="mt-6 md:mt-8 flex justify-center items-center gap-3 md:gap-4"
+              aria-label="Dress code palette"
+            >
+              {dressCodePalette.map((swatch, index) => (
+                <span
+                  key={index}
+                  className={`inline-block size-7 md:size-10 shrink-0 rounded-full ${swatch.bg} ${
+                    swatch.stroke
+                      ? 'border border-[color:var(--c-dark-grey)]'
+                      : ''
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

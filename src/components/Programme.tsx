@@ -1,15 +1,17 @@
 import { weddingConfig } from '@/content/wedding';
 import { withBasePath } from '@/lib/basePath';
 import Image from 'next/image';
+import SectionDivider from '@/components/SectionDivider';
 
 export default function Programme() {
   const { title, items } = weddingConfig.programme;
   const [line1, line2] = title.split('\n');
 
   return (
-    <section className="pt-[103px] pb-0 px-8">
+    <section className="relative pt-[103px] pb-0 px-8">
+      <SectionDivider />
       <div className="max-w-[1280px] mx-auto">
-        <h2 className="font-display text-[clamp(36px,9.5vw,145px)] md:text-[145px] leading-[0.85] tracking-tight mb-[12.5px] md:mb-[96px] text-center">
+        <h2 className="font-display text-[clamp(36px,9.5vw,145px)] md:text-[145px] leading-[0.85] tracking-tight mb-[12.5px] md:mb-[96px] text-center text-[color:var(--c-olive)]">
           <span className="block">{line1}</span>
           <span className="block">{line2}</span>
         </h2>
@@ -20,15 +22,15 @@ export default function Programme() {
               {items.map((item, index) => (
                 <div key={index} className="relative">
                   {(index === 0 || index === 1 || index === 4) && (
-                    <div className="absolute -left-12 top-2 w-8 hidden lg:flex flex-col items-center text-[color:var(--c-quote)]">
+                    <div className="absolute -left-12 top-2 w-8 hidden lg:flex flex-col items-center text-[color:var(--c-olive)] opacity-40">
                       <div className="text-5xl leading-none font-serif">&ldquo;</div>
-                      <div className="w-[3px] h-24 bg-[color:var(--c-quote)] mt-1"></div>
+                      <div className="w-[3px] h-24 bg-[color:var(--c-olive)] mt-1"></div>
                     </div>
                   )}
                   <div className="text-center max-w-[696px] mx-auto">
                     {index === 4 ? (
                       <>
-                        <p className="font-body-bold text-[18px] md:text-[26px] leading-[1.35] md:leading-[34px]">
+                        <p className="font-body-bold text-[18px] md:text-[26px] leading-[1.35] md:leading-[34px] text-[color:var(--c-olive)]">
                           {item.time}
                         </p>
                         <p className="font-body-bold text-[18px] md:text-[26px] leading-[1.35] md:leading-[34px]">
@@ -37,7 +39,9 @@ export default function Programme() {
                       </>
                     ) : (
                       <p className="font-body-bold text-[18px] md:text-[26px] leading-[1.35] md:leading-[34px]">
-                        {item.time} | {item.titleFr}
+                        <span className="text-[color:var(--c-olive)]">{item.time}</span>
+                        {' | '}
+                        {item.titleFr}
                       </p>
                     )}
                     <p className="font-body-italic text-[19px] md:text-[27px] leading-[1.35] md:leading-[34px] mt-1">
