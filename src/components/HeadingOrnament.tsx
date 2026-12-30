@@ -1,4 +1,3 @@
-/** Centered botanical sprig with flanking hairlines — under section headings. */
 export default function HeadingOrnament({
   className = '',
 }: {

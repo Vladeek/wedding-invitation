@@ -1,8 +1,3 @@
-/**
- * Wedding invitation content
- * Content from the owner's mockup design
- */
-
 export const weddingConfig = {
   couple: {
     names: "VLADISLAV\n& DARIA",
@@ -24,7 +19,7 @@ export const weddingConfig = {
       "с которыми связаны самые теплые",
       "воспоминания и искренние эмоции.",
     ],
-    boldLine: 1, // zero-indexed
+    boldLine: 1,
   },
 
   programme: {
